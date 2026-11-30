@@ -54,6 +54,22 @@ export default async function Business() {
         </div>
       </Banner>
 
+      {/* WORKFLOW FORM */}
+      <PartnershipFormWidget
+        moduleName="business"
+        workflow="business-partnership"
+        kicker={formCard.badge || "Business partnership"}
+        title={formCard.title || "Talk to us about reaching adult learners."}
+        description={formCard.description || "Advertising, discounts, sponsored content, email campaigns or student offers."}
+        submitText="Talk to partnerships"
+        sideKicker={reviewCard.badge || "What we review"}
+        sideTitle={reviewCard.title || "Simple, practical partnership checks."}
+        sideItems={(reviewCard.cards || []).map((c: any) => ({
+          title: c.title,
+          description: c.description
+        }))}
+      />
+
       {/* OPPORTUNITIES */}
       {s2.status !== false && (
         <section className="conv-section" id="opportunities">
@@ -138,21 +154,7 @@ export default async function Business() {
       <QualificationConversionCards sectionData={data?.section_6} />
       <QualificationCrosslinks sectionData={data?.section_7} />
 
-      {/* WORKFLOW FORM */}
-      <PartnershipFormWidget
-        moduleName="business"
-        workflow="business-partnership"
-        kicker={formCard.badge || "Business partnership"}
-        title={formCard.title || "Talk to us about reaching adult learners."}
-        description={formCard.description || "Advertising, discounts, sponsored content, email campaigns or student offers."}
-        submitText="Talk to partnerships"
-        sideKicker={reviewCard.badge || "What we review"}
-        sideTitle={reviewCard.title || "Simple, practical partnership checks."}
-        sideItems={(reviewCard.cards || []).map((c: any) => ({
-          title: c.title,
-          description: c.description
-        }))}
-      />
+
     </div>
   );
 }

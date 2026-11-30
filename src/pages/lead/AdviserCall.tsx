@@ -53,6 +53,7 @@ export default function AdviserCall({ data }: AdviserCallProps) {
           <Link className="btn btn-white" href="/lead/adviser-call">Book adviser call</Link>
         </div>
       </Banner>
+      <AdviserBookingForm />
 
       {/* CALL OPTIONS */}
       {s2.status !== false && (
@@ -99,7 +100,7 @@ export default function AdviserCall({ data }: AdviserCallProps) {
 
       {/* BOOKING FORM */}
       <span className="anchor-target" id="form"></span>
-      <AdviserBookingForm />
+
 
       {/* AFTER FORM SECTION */}
       {s4.status !== false && (
@@ -120,7 +121,7 @@ export default function AdviserCall({ data }: AdviserCallProps) {
                 ))}
               </div>
             </div>
-            
+
             <div className="faq-card">
               <span className="kicker">FAQ</span>
               <h2>Quick questions</h2>

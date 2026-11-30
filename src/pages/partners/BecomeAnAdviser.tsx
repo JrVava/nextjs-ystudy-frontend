@@ -63,6 +63,22 @@ export default async function BecomeAnAdviser() {
         </div>
       </Banner>
 
+      {/* WORKFLOW FORM */}
+      <PartnershipFormWidget
+        moduleName="becomeAnAdviser"
+        workflow="adviser-application"
+        kicker={formCard.badge || "Adviser application"}
+        title={formCard.title || "Apply to become a YStudy Student Adviser."}
+        description={formCard.description || "Tell us about your background, audience and how you would support students."}
+        submitText="Apply as adviser"
+        sideKicker={reviewCard.badge || "What we review"}
+        sideTitle={reviewCard.title || "Simple, practical partnership checks."}
+        sideItems={(reviewCard.cards || []).map((c: any) => ({
+          title: c.title,
+          description: c.description
+        }))}
+      />
+
       {/* WHO THIS IS FOR */}
       {s2.status !== false && (
         <section className="conv-section">
@@ -223,21 +239,7 @@ export default async function BecomeAnAdviser() {
         </section>
       )}
 
-      {/* WORKFLOW FORM */}
-      <PartnershipFormWidget
-        moduleName="becomeAnAdviser"
-        workflow="adviser-application"
-        kicker={formCard.badge || "Adviser application"}
-        title={formCard.title || "Apply to become a YStudy Student Adviser."}
-        description={formCard.description || "Tell us about your background, audience and how you would support students."}
-        submitText="Apply as adviser"
-        sideKicker={reviewCard.badge || "What we review"}
-        sideTitle={reviewCard.title || "Simple, practical partnership checks."}
-        sideItems={(reviewCard.cards || []).map((c: any) => ({
-          title: c.title,
-          description: c.description
-        }))}
-      />
+
 
       {/* BOTTOM SECTIONS */}
       <QualificationConversionCards sectionData={data?.section_8} />

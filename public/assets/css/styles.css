@@ -12830,8 +12830,12 @@ body:has(.hero-copy .kicker:first-child) .hero img {
 
 .result-mini strong {
   display: block;
-  color: #1263ff;
+  color: #fff;
   font-size: 24px
+}
+
+.result-mini span {
+  color: yellow;
 }
 
 .simple-apply {

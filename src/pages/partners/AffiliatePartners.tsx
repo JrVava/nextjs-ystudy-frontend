@@ -52,6 +52,22 @@ export default function AffiliatePartners({ data }: AffiliatePartnersProps) {
         </div>
       </Banner>
 
+      {/* WORKFLOW FORM */}
+      <PartnershipFormWidget
+        moduleName="affiliatePartners"
+        workflow="affiliate-enquiry"
+        kicker={formCard.badge || "Affiliate enquiry"}
+        title={formCard.title || "Join the YStudy affiliate programme."}
+        description={formCard.description || "Share YStudy tools and guidance with your website, blog or community."}
+        submitText="Join affiliate programme"
+        sideKicker={reviewCard.badge || "What we review"}
+        sideTitle={reviewCard.title || "Simple, practical partnership checks."}
+        sideItems={(reviewCard.cards || []).map((c: any) => ({
+          title: c.title,
+          description: c.description
+        }))}
+      />
+
       {/* SUITABLE PERSONAS */}
       {s2.status !== false && (
         <section className="conv-section">
@@ -166,22 +182,6 @@ export default function AffiliatePartners({ data }: AffiliatePartnersProps) {
 
       {/* CROSSLINKS SECTION */}
       <QualificationCrosslinks sectionData={s7} />
-
-      {/* WORKFLOW FORM */}
-      <PartnershipFormWidget
-        moduleName="affiliatePartners"
-        workflow="affiliate-enquiry"
-        kicker={formCard.badge || "Affiliate enquiry"}
-        title={formCard.title || "Join the YStudy affiliate programme."}
-        description={formCard.description || "Share YStudy tools and guidance with your website, blog or community."}
-        submitText="Join affiliate programme"
-        sideKicker={reviewCard.badge || "What we review"}
-        sideTitle={reviewCard.title || "Simple, practical partnership checks."}
-        sideItems={(reviewCard.cards || []).map((c: any) => ({
-          title: c.title,
-          description: c.description
-        }))}
-      />
     </div>
   );
 }

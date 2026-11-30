@@ -43,6 +43,22 @@ export default async function Influencers() {
         </div>
       </Banner>
 
+      {/* WORKFLOW FORM */}
+      <PartnershipFormWidget
+        moduleName="influencers"
+        workflow="creator-enquiry"
+        kicker={formCard.badge || "Creator enquiry"}
+        title={formCard.title || "Apply as a Creator & Influencer Partner."}
+        description={formCard.description || "Tell us where your audience is and how you want to promote education opportunities."}
+        submitText="Apply as creator"
+        sideKicker={reviewCard.badge || "What we review"}
+        sideTitle={reviewCard.title || "Simple, practical partnership checks."}
+        sideItems={(reviewCard.cards || []).map((c: any) => ({
+          title: c.title,
+          description: c.description
+        }))}
+      />
+
       {/* PERFECT FOR */}
       {s2.status !== false && (
         <section className="conv-section">
@@ -131,21 +147,7 @@ export default async function Influencers() {
       <QualificationConversionCards sectionData={data?.section_6} />
       <QualificationCrosslinks sectionData={data?.section_7} />
 
-      {/* WORKFLOW FORM */}
-      <PartnershipFormWidget
-        moduleName="influencers"
-        workflow="creator-enquiry"
-        kicker={formCard.badge || "Creator enquiry"}
-        title={formCard.title || "Apply as a Creator & Influencer Partner."}
-        description={formCard.description || "Tell us where your audience is and how you want to promote education opportunities."}
-        submitText="Apply as creator"
-        sideKicker={reviewCard.badge || "What we review"}
-        sideTitle={reviewCard.title || "Simple, practical partnership checks."}
-        sideItems={(reviewCard.cards || []).map((c: any) => ({
-          title: c.title,
-          description: c.description
-        }))}
-      />
+
     </div>
   );
 }
