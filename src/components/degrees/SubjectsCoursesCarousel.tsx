@@ -105,7 +105,7 @@ export function SubjectsCoursesCarousel({
           .trim()
           .replace(/[^a-z0-9]+/g, "-")
           .replace(/^-|-$/g, ""),
-        carouselDescription: `Popular ${subject.title} course for mature students balancing work, family and study.`,
+        carouselDescription: `Popular flexible routes for adult learners aiming for management, finance and leadership careers.`,
       })),
     [subjects]
   );

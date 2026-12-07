@@ -773,7 +773,7 @@
   font-size: 14.5px;
   line-height: 1.45;
   font-weight: 650;
-  max-width: 680px;
+  /* max-width: 680px; */
 }
 
 .location-title-row .loc-btn {
