@@ -8,6 +8,7 @@ export interface CourseCardProps {
   course: BackendCourse | any;
   variant?: "grid" | "mini" | "list";
   showPills?: boolean;
+  infoMode?: "default" | "entryRequirement";
   onSave?: (courseId: string) => void;
 }
 
@@ -34,7 +35,7 @@ export function formatSalaryRange(salaryInput: any, fallback = "£24k–£55k+")
   return fallback;
 }
 
-export function CourseCard({ course, variant = "grid", showPills = true, onSave }: CourseCardProps) {
+export function CourseCard({ course, variant = "grid", showPills = true, infoMode = "default", onSave }: CourseCardProps) {
   if (!course) return null;
 
   const title = typeof course.title === "string" ? course.title : "Degree Course";
@@ -130,8 +131,10 @@ export function CourseCard({ course, variant = "grid", showPills = true, onSave 
   };
 
   const hasEmoji = (str: string) => /^[\p{Emoji}\u2000-\u3300]/u.test(str);
-  const req1Display = hasEmoji(reqItem1) ? reqItem1 : `${getReqIcon(reqItem1, "🎓")} ${reqItem1}`;
-  const req2Display = hasEmoji(reqItem2) ? reqItem2 : `${getReqIcon(reqItem2, "📋")} ${reqItem2}`;
+  const formatReqDisplay = (text: string, fallbackIcon: string) =>
+    hasEmoji(text) ? text : `${getReqIcon(text, fallbackIcon)} ${text}`;
+  const req1Display = formatReqDisplay(reqItem1, "🎓");
+  const req2Display = formatReqDisplay(reqItem2, "📋");
 
   // Extract badges for grid-label
   const badgesList: string[] = [];
@@ -240,10 +243,18 @@ export function CourseCard({ course, variant = "grid", showPills = true, onSave 
           <h4>{title}</h4>
           <p>{description}</p>
           <div className="mini-course-info">
-            <span>📍 {locationText}</span>
-            <span>{req1Display}</span>
-            <span>{req2Display}</span>
-            <span>💰 {salary}</span>
+            {infoMode === "entryRequirement" ? (
+              (entryReqsList.length > 0 ? entryReqsList : [reqItem1, reqItem2]).map((req, idx) => (
+                <span key={idx}>{formatReqDisplay(req, idx % 2 === 0 ? "🎓" : "📋")}</span>
+              ))
+            ) : (
+              <>
+                <span>📍 {locationText}</span>
+                <span>{req1Display}</span>
+                <span>{req2Display}</span>
+                <span>💰 {salary}</span>
+              </>
+            )}
           </div>
           {showPills && tags.length > 0 && (
             <div className="pills" style={{ marginTop: "8px", marginBottom: "12px", display: "flex", flexWrap: "wrap", gap: "6px" }}>

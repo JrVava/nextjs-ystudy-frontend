@@ -20,6 +20,9 @@ interface LocationResultsCarouselProps {
   initialTab?: string;
   activeTab?: string;
   onTabChange?: (tabId: string) => void;
+  mode?: "location" | "subject";
+  isLoading?: boolean;
+  viewAllHref?: string;
 }
 
 export function LocationResultsCarousel({
@@ -28,65 +31,105 @@ export function LocationResultsCarousel({
   initialTab = "london",
   activeTab: controlledActiveTab,
   onTabChange,
+  mode = "location",
+  isLoading = false,
+  viewAllHref,
 }: LocationResultsCarouselProps) {
   const [internalActiveTab, setInternalActiveTab] = useState<string>(initialTab);
   const activeTab = controlledActiveTab !== undefined ? controlledActiveTab : internalActiveTab;
   const carouselRef = useRef<HTMLDivElement>(null);
 
   const [locationCourses, setLocationCourses] = useState<Record<string, BackendCourse[]>>({});
-  const [loading, setLoading] = useState<boolean>(false);
+
+  const isSubjectMode = mode === "subject";
 
   const activeCity =
-    cities.find((c) => c.id === activeTab || c.slug === activeTab || c.name.toLowerCase() === activeTab.toLowerCase()) ||
+    cities.find(
+      (c) =>
+        c.id === activeTab ||
+        c._id === activeTab ||
+        c.slug === activeTab ||
+        c.name.toLowerCase() === activeTab.toLowerCase()
+    ) ||
     cities[0] ||
-    { id: "london", name: "London" };
+    (isSubjectMode ? undefined : { id: "london", name: "London" });
 
   const handleTabClick = (tabId: string) => {
     setInternalActiveTab(tabId);
     onTabChange?.(tabId);
+    if (carouselRef.current) {
+      carouselRef.current.scrollTo({ left: 0 });
+    }
   };
 
+  const activeCacheKey = activeCity
+    ? activeCity.id || activeCity.slug || activeCity.name.toLowerCase()
+    : "";
+  const activeLocationFetchId = activeCity
+    ? activeCity._id || activeCity.slug || activeCity.id || activeCity.name.toLowerCase()
+    : "";
+  const activeCityName = activeCity?.name || "";
+
   useEffect(() => {
-    if (!activeCity) return;
-    const cacheKey = activeCity.id || activeCity.slug || activeCity.name.toLowerCase();
+    if (isSubjectMode || !activeCacheKey) return;
 
     // If courses are already cached for this location, skip network call
-    if (locationCourses[cacheKey] !== undefined) return;
+    if (locationCourses[activeCacheKey] !== undefined) return;
 
     let isMounted = true;
-    setLoading(true);
 
-    const locationIdToFetch = activeCity._id || activeCity.slug || activeCity.id || activeCity.name.toLowerCase();
-
-    getCoursesByLocationId(locationIdToFetch)
+    getCoursesByLocationId(activeLocationFetchId)
       .then((courses) => {
         if (isMounted) {
           setLocationCourses((prev) => ({
             ...prev,
-            [cacheKey]: courses,
+            [activeCacheKey]: courses,
           }));
         }
       })
       .catch((err) => {
-        console.error(`[LocationResultsCarousel] Failed to load courses for ${activeCity.name}`, err);
-      })
-      .finally(() => {
+        console.error(`[LocationResultsCarousel] Failed to load courses for ${activeCityName}`, err);
         if (isMounted) {
-          setLoading(false);
+          setLocationCourses((prev) => ({
+            ...prev,
+            [activeCacheKey]: [],
+          }));
         }
       });
 
     return () => {
       isMounted = false;
     };
-  }, [activeCity?.id, activeCity?.slug, activeCity?._id, activeCity?.name, locationCourses]);
+  }, [isSubjectMode, activeCacheKey, activeLocationFetchId, activeCityName, locationCourses]);
 
-  const cacheKey = activeCity.id || activeCity.slug || activeCity.name.toLowerCase();
-  const currentCourses =
-    locationCourses[cacheKey] ??
-    coursesData[activeCity.id] ??
-    coursesData[activeCity.name.toLowerCase()] ??
-    [];
+  if (!activeCity) {
+    return (
+      <div className="location-results" data-location-tabs>
+        <p style={{ padding: "24px", color: "#46566f", gridColumn: "1 / -1" }}>
+          {isLoading ? "Loading subjects and courses..." : "No subjects available currently."}
+        </p>
+      </div>
+    );
+  }
+
+  const cacheKey = activeCacheKey;
+  const currentCourses = isSubjectMode
+    ? (coursesData[activeCity.id] ??
+      (activeCity._id ? coursesData[activeCity._id] : undefined) ??
+      coursesData[activeCity.name.toLowerCase()] ??
+      [])
+    : (locationCourses[cacheKey] ??
+      coursesData[activeCity.id] ??
+      coursesData[activeCity.name.toLowerCase()] ??
+      []);
+
+  const effectiveLoading = isLoading || (!isSubjectMode && locationCourses[cacheKey] === undefined);
+
+  const resolvedViewAllHref =
+    viewAllHref ||
+    (isSubjectMode
+      ? `/degrees?subject=${encodeURIComponent(activeCity.slug || activeCity.name)}`
+      : "/degrees#results");
 
   const handleScroll = (direction: "prev" | "next") => {
     if (!carouselRef.current) return;
@@ -99,10 +142,11 @@ export function LocationResultsCarousel({
 
   return (
     <div className="location-results" data-location-tabs>
-      <div className="location-tabs" role="tablist" aria-label="Choose location">
+      <div className="location-tabs" role="tablist" aria-label={isSubjectMode ? "Choose subject" : "Choose location"}>
         {cities.map((city) => {
           const isActive =
             activeTab === city.id ||
+            (city._id !== undefined && activeTab === city._id) ||
             activeTab === city.slug ||
             activeTab.toLowerCase() === city.name.toLowerCase();
 
@@ -125,11 +169,13 @@ export function LocationResultsCarousel({
             <h3 style={{ textTransform: "capitalize" }}>{activeCity.name} courses</h3>
             <p>
               {activeCity.carouselDescription ||
-                `Popular routes for mature students who can travel into ${activeCity.name} for flexible or blended study.`}
+                (isSubjectMode
+                  ? `Popular ${activeCity.name} routes for mature students balancing work, family and study.`
+                  : `Popular routes for mature students who can travel into ${activeCity.name} for flexible or blended study.`)}
             </p>
           </div>
           <div className="carousel-controls">
-            <Link className="loc-btn blue" href="/degrees#results">
+            <Link className="loc-btn blue" href={resolvedViewAllHref}>
               View all {activeCity.name} courses →
             </Link>
             <button
@@ -153,20 +199,25 @@ export function LocationResultsCarousel({
 
         <div className="carousel-wrap">
           <div className="medium-course-grid" ref={carouselRef} data-course-carousel>
-            {loading && currentCourses.length === 0 ? (
+            {effectiveLoading && currentCourses.length === 0 ? (
               <p style={{ padding: "24px 0", color: "#46566f" }}>
                 Loading courses for {activeCity.name}...
               </p>
             ) : currentCourses.length > 0 ? (
               currentCourses.map((course, idx) => (
                 <CourseCard
-                  key={course._id || idx}
-                  course={{
-                    ...course,
-                    location: course.location || activeCity.name,
-                  }}
+                  key={course._id || course.slug || idx}
+                  course={
+                    isSubjectMode
+                      ? course
+                      : {
+                        ...course,
+                        location: course.location || activeCity.name,
+                      }
+                  }
                   variant="mini"
                   showPills={false}
+                  infoMode={isSubjectMode ? "entryRequirement" : "default"}
                 />
               ))
             ) : (
