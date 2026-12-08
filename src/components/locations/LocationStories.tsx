@@ -72,16 +72,17 @@ export function LocationStories({
   }
 
   return (
-    <section className="loc-section soft" id="stories">
-      <div className="wrap">
-        <div className="loc-head">
+    <section className="v705-sec ys24-stories" id="stories">
+      <div className="container">
+        <div className="ys24-stories-heading">
           <div>
-            <span className="eyebrow">{finalBadge}</span>
+            <span className="v705-kicker">{finalBadge}</span>
             <h2>{finalTitle}</h2>
+            <p>{finalDescription}</p>
           </div>
-          <p>{finalDescription}</p>
+          <a className="ys24-stories-link" href="/apply/">Explore your options →</a>
         </div>
-        <div className="story-grid">
+        <div className="ys24-story-grid">
           {displayStories.map((s: any, idx: number) => {
             const authorName = s.name || "";
             const subtitle =
@@ -91,47 +92,25 @@ export function LocationStories({
                 : s.subject || s.year || (s.age ? `${s.age} yrs` : ""));
             const storyText = s.description || "";
             const imageUrl = s.fullImageUrl || s.image || "";
+            const badge = s.badge || "";
 
             return (
-              <article
-                key={s._id || idx}
-                className="story-card"
-                style={{
-                  position: "relative",
-                  overflow: "hidden",
-                  textAlign: "left",
-                  aspectRatio: "3 / 4",
-                  minHeight: "480px",
-                  display: "flex",
-                  alignItems: "flex-end",
-                  width: "100%",
-                }}
-              >
+              <article key={s._id || idx} className="ys24-story">
                 {imageUrl && (
-                  <img
-                    src={imageUrl}
-                    alt={authorName}
-                    style={{
-                      position: "absolute",
-                      inset: 0,
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                      display: "block",
-                    }}
-                  />
+                  <img src={imageUrl} alt={authorName} loading="lazy" />
                 )}
-                <div className="body" style={{ position: "relative", zIndex: 2, width: "100%" }}>
-                  <h3>
-                    {authorName}
-                    {subtitle ? `, ${subtitle}` : ""}
-                  </h3>
+                <div className="ys24-story-content">
+                  <span className="ys24-story-pill">{badge}</span>
+                  <h3>{authorName}</h3>
                   <p>{storyText}</p>
+                  <span className="ys24-story-subject">{subtitle ? `${subtitle}` : ""}</span>
                 </div>
               </article>
             );
           })}
         </div>
+        <p className="ys24-stories-note">Illustrative images and scenarios. No personal endorsement or verified student
+          outcome is implied.</p>
       </div>
     </section>
   );

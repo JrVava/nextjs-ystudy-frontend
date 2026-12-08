@@ -3,7 +3,7 @@
 .locations-page {
   background: #fff;
   color: #071126;
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 .locations-page .wrap {
@@ -442,7 +442,9 @@
 }
 
 .compare-wrap {
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid #dbe8f7;
   border-radius: 22px !important;
   background: #fff;
@@ -970,7 +972,7 @@
   }
 
   .location-tabs {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     position: static;
   }
 
@@ -1089,13 +1091,15 @@
     display: block;
   }
 
-  .location-title-row .loc-btn {
-    width: 100%;
+  .carousel-controls {
+    flex-wrap: wrap;
     margin-top: 12px;
   }
 
-  .carousel-controls {
-    margin-top: 12px;
+  .location-title-row .loc-btn {
+    width: auto !important;
+    flex: 1 1 auto;
+    margin-top: 0;
   }
 
   .mini-course-card {
@@ -1117,5 +1121,823 @@
 
   .loc-head p {
     font-size: 14.5px !important;
+  }
+}
+
+
+.ys47-locations {
+  --ys47-line: #dce7f5;
+  --ys-depth-surface: 0 16px 35px rgba(16, 48, 86, .08);
+  --ys-card-elevation: 0 16px 35px rgba(16, 48, 86, .08);
+  --ys-depth-photo: 0 10px 24px rgba(16, 48, 86, .08);
+  --ys-depth-hover: 0 24px 52px rgba(16, 48, 86, .16);
+}
+
+.ys47-locations *,
+.ys47-locations *::before,
+.ys47-locations *::after {
+  box-sizing: border-box;
+}
+
+.ys47-locations .ys47-section,
+.ys47-locations .ys24-stories,
+.ys47-locations .v705-sec {
+  width: 100%;
+  max-width: none;
+}
+
+.ys47-locations .ys47-cream {
+  background: #f6f0e7;
+}
+
+.ys47-locations .ys47-blue {
+  background: #eaf2fb;
+  padding: clamp(56px, 6vw, 96px) 0;
+}
+
+.ys47-locations .ys47-section {
+  padding: clamp(64px, 6.4vw, 104px) 0;
+}
+
+.ys47-locations section {
+  width: 100%;
+  scroll-margin-top: 90px;
+}
+
+.sbj {
+  width: min(1680px, calc(100% - 44px));
+  margin: 0 auto;
+}
+
+.ys47-locations .sbj,
+.ys47-locations .v705-wrap,
+.ys47-locations .ys24-stories .container,
+.ys47-locations .v705-sec>.container {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  padding: 0 clamp(20px, 1.8vw, 36px) !important;
+}
+
+.ys47-locations .ys48-editorial-head {
+  max-width: none !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, .65fr) !important;
+  column-gap: clamp(40px, 6vw, 130px) !important;
+  align-items: end !important;
+  margin-bottom: 34px !important;
+}
+
+.ys47-locations .sbj-head,
+.ys47-locations .v705-head {
+  margin: 0 0 32px !important;
+  max-width: 1100px;
+}
+
+.sbj-head {
+  margin-bottom: 30px;
+  max-width: 760px;
+}
+
+body.ys255-academic :is(main, article, .main-content, .page-content) :is(.eyebrow, .kicker, .section-kicker, .overline) {
+  font-family: Inter, system-ui, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: .10em !important;
+  text-transform: uppercase;
+}
+
+.ys47-locations .ys48-editorial-head .kicker {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.ys47-locations .kicker,
+.ys47-locations .v705-kicker {
+  display: inline-block !important;
+  font-size: 14px !important;
+  line-height: 1.25 !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+  color: #a54b05 !important;
+  background: #fff3e7 !important;
+  border: 1px solid #ffd3a4 !important;
+  border-radius: 999px !important;
+  padding: 10px 14px !important;
+  font-weight: 800 !important;
+  margin: 0 0 20px !important;
+}
+
+.sbj-head .kicker {
+  color: var(--o-deep);
+}
+
+.small,
+.kicker,
+.tag,
+.eyebrow,
+.pill,
+.fdh .fdhk {
+  font-size: var(--fs-small) !important;
+}
+
+kicker,
+.eyebrow.o,
+.tag.o {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  background: #fff1e3;
+  color: #9a4b00;
+  border: 1px solid #ffd9a8;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: var(--fs-small);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 18px;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff0e5;
+  color: #b84a00;
+  border: 1px solid #ffd8b8;
+  border-radius: 999px;
+  padding: 7px 13px !important;
+  font-size: 12px !important;
+  font-weight: 950;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: 14px !important;
+}
+
+.eyebrow-new {
+  color: white;
+  background: #0754cf;
+  border-radius: 999px;
+  font-weight: 900;
+  display: inline-flex;
+  margin-bottom: 10px !important;
+  padding: 7px 12px !important;
+  font-size: 12px !important;
+}
+
+body.ys255-academic :is(main, article, .main-content, .page-content) :is(h1, h2, h3):not(.ys-no-academic),
+body.ys255-academic :is(.hero, .page-hero, .course-hero, .funding-hero, .qual-hero, .qualification-hero) :is(h1, h2, h3) {
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -.028em !important;
+  line-height: 1.16 !important;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  body.ys234-site :is(section h2, .shead .h1, section h2.h1, .ys134-trigger-title) {
+    font-size: clamp(34px, 2.7vw, 40px) !important;
+    line-height: 1.19 !important;
+    font-weight: 600 !important;
+    letter-spacing: -.018em !important;
+  }
+
+  body.ys234-site :is(h1, h2, h3, h4) {
+    font-family: var(--ys-v3-font-heading);
+    text-wrap: balance;
+  }
+
+  body.ys234-site :is(section h3, section h3.h2) {
+    font-size: clamp(23px, 2vw, 28px) !important;
+    line-height: 1.28 !important;
+    font-weight: 600 !important;
+    letter-spacing: -.01em !important;
+  }
+
+  body.ys234-site :is(section p, .ys-tool-copy p, .ys199-card p, .ys191-card p, .ys209-card p, .c-wrap p, .ys141-card-body p) {
+    font-weight: 400 !important;
+    line-height: 1.6 !important;
+    letter-spacing: .08px !important;
+  }
+}
+
+body.ys262-type :is(main, section):not(.ys-social-contact) h2 {
+  font-family: var(--ys262-serif) !important;
+  font-weight: 600 !important;
+  font-size: clamp(31px, 2.7vw, 40px) !important;
+  line-height: 1.18 !important;
+  letter-spacing: -.025em !important;
+  text-wrap: balance;
+}
+
+body.ys262-type :is(main, section):not(.ys-social-contact) h3 {
+  font-family: var(--ys262-serif) !important;
+  font-weight: 500 !important;
+  font-size: clamp(23px, 1.95vw, 28px) !important;
+  line-height: 1.24 !important;
+  letter-spacing: -.018em !important;
+}
+
+body.ys255-academic :is(main, article, .main-content, .page-content) h2 {
+  font-size: clamp(28px, 3vw, 43px) !important;
+}
+
+body.ys255-academic :is(main, article, .main-content, .page-content) h3 {
+  font-size: clamp(21px, 1.75vw, 27px) !important;
+}
+
+body.ys255-academic :is(main, article, .main-content, .page-content) p {
+  line-height: 1.68;
+}
+
+body.ys234-site :is(main, article, section) :is(h1, h2, h3) {
+  overflow-wrap: break-word;
+}
+
+.ys47-locations .ys48-editorial-head h2 {
+  grid-column: 1;
+  font-size: clamp(40px, 4vw, 64px) !important;
+  max-width: 940px !important;
+  margin: 0 !important;
+}
+
+.ys47-locations .sbj-head h2,
+.ys47-locations .v705-head h2 {
+  font-size: clamp(35px, 4vw, 58px) !important;
+  line-height: 1.05 !important;
+  letter-spacing: -.055em !important;
+  font-weight: 900 !important;
+  color: #09142c !important;
+  max-width: 980px !important;
+  margin: 0 0 20px !important;
+}
+
+.ys47-locations .ys48-editorial-head>p {
+  grid-column: 2;
+  align-self: end;
+  max-width: 650px !important;
+  margin: 0 0 5px !important;
+  font-size: clamp(17px, 1.2vw, 20px) !important;
+}
+
+.ys47-locations .sbj-head>p,
+.ys47-locations .v705-head>p {
+  font-size: clamp(17px, 1.5vw, 21px) !important;
+  line-height: 1.65 !important;
+  color: #50627b !important;
+  font-weight: 600 !important;
+  max-width: 850px !important;
+  margin: 0 !important;
+}
+
+.ys47-locations .loc46-city-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 26px !important;
+  align-items: stretch;
+  margin-top: 34px;
+}
+
+.ys47-locations .loc46-course-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 26px !important;
+  align-items: stretch !important;
+  padding-top: 28px !important;
+  padding-bottom: 28px !important;
+}
+
+main,
+section,
+article,
+.container,
+.wrap,
+.ym-wrap {
+  min-width: 0;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+:is(.simple-hover-card, .v705-card, .ys-conversion-card, .ys73-card, .ym-card, .info-card, .ys30-card, .option-card, .conv-card, .ys21-course-card, .ys22-career-card, .ys52-card, .rolecard, .ys32-card, .fcard, .persona-card, .ys44-card, .ys45-card, .snaptile, .gg-card, .pl-card, .sdx-card, .gcard, .jcard, .workflow-card, .pcard, .v735-card, .ys37-featured, .ys40-feature, .ys-subject-photo-card, .rc-guide-card, .myth-card, .uni-card, .yearcard, .modecard, .v735-course-card, .path-card, .funding-card, .salary-card, .tcard, .chtile, .earn-card, .ys76-guide-card, .story-card, .article-card, .tool-card-v600, .result-card-mini, .risk-card, .conversion-card, .dash-card, .gov-card, .loc-city-card, .ys48-city-card, .finance-visual-card, .command-card, .result-card, .money-offer-card, .v705-testimonial, .account-card, .english-level-card, .after-card, .qcard, .snapcard, .ys73-photo-card, .form-card, .v55-added-card, .phase4-card, .chwtile, .ys-card, .course-card, .benefit-card, .testimonial-card, .feature-card):not(.mobile-nav-card):not(.cta-panel) {
+  box-shadow: 0 12px 32px rgba(15, 35, 66, .105), 0 3px 9px rgba(15, 35, 66, .045) !important;
+}
+
+:where(.simple-hover-card, .v705-card, .ys-conversion-card, .ys73-card, .ym-card, .info-card, .ys30-card, .option-card, .conv-card, .ys21-course-card, .ys22-career-card, .ys52-card, .rolecard, .ys32-card, .fcard, .persona-card, .ys44-card, .ys45-card, .snaptile, .gg-card, .pl-card, .sdx-card, .gcard, .jcard, .workflow-card, .pcard, .v735-card, .ys37-featured, .ys40-feature, .ys-subject-photo-card, .rc-guide-card, .myth-card, .uni-card, .yearcard, .modecard, .v735-course-card, .path-card, .funding-card, .salary-card, .tcard, .chtile, .earn-card, .ys76-guide-card, .story-card, .article-card, .tool-card-v600, .result-card-mini, .risk-card, .conversion-card, .dash-card, .gov-card, .loc-city-card, .ys48-city-card, .finance-visual-card, .command-card, .result-card, .money-offer-card, .v705-testimonial, .account-card, .english-level-card, .after-card, .qcard, .snapcard, .ys73-photo-card, .form-card, .v55-added-card, .phase4-card, .chwtile, .ys76-guide-card, .ys73-photo-card, .ys-card, .course-card, .benefit-card, .testimonial-card, .feature-card):not(.mobile-nav-card):not(.cta-panel):not(.ym-feature-section) {
+  box-shadow: 0 12px 32px rgba(15, 35, 66, .095), 0 3px 9px rgba(15, 35, 66, .035) !important;
+  transition: box-shadow .22s ease, transform .22s ease;
+}
+
+.ys47-locations .loc-city-card {
+  padding: 13px !important;
+  border-radius: 30px !important;
+}
+
+.ys47-locations .ys21-course-card {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0;
+  background: #fff !important;
+  border: 1px solid var(--ys47-line) !important;
+  border-radius: 25px !important;
+  overflow: hidden !important;
+  padding: 12px !important;
+  box-shadow: 0 16px 35px rgba(16, 48, 86, .08) !important;
+  transition: transform .24s ease, box-shadow .24s ease !important;
+}
+
+.ys47-locations #yl-course-grid .ys21-course-photo {
+  position: relative;
+}
+
+.ys47-locations .ys21-course-photo {
+  position: relative !important;
+  height: clamp(190px, 19vw, 285px) !important;
+  border-radius: 17px !important;
+  overflow: hidden !important;
+  flex-shrink: 0;
+}
+
+.ys47-locations .loc-city-card .ys21-course-photo {
+  height: clamp(270px, 25vw, 440px) !important;
+  border-radius: 22px !important;
+}
+
+.ys47-locations .loc46-course-grid .ys21-course-photo {
+  height: clamp(270px, 23vw, 420px) !important;
+}
+
+:is(.ys-v13-photo, .ym-photo-feature, .ym-photo-band, .ys-v14-career-photo, .ys22-who-photo, .ys22-study-photo, .ys38-course-image, .ys40-photo, .ys30-photo, .ys21-course-photo, .sdx-photo, .ys73-photo, .ys76-card-photo, .v735-card-photo, .v735-course-photo, .image-route, .ys73-photo-banner, .ys73-photo-card) {
+  box-shadow: 0 14px 34px rgba(15, 35, 66, .13), 0 3px 10px rgba(15, 35, 66, .055) !important;
+  transition: box-shadow .22s ease !important;
+}
+
+.ys21-course-photo,
+.v735-course-photo {
+  position: relative;
+  isolation: isolate;
+}
+
+.ys47-locations .ys21-course-photo img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  transition: transform .45s ease !important;
+}
+
+.ys38-award-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  max-width: calc(100% - 28px);
+  padding: 7px 12px;
+  border-radius: 9px;
+  background: #123b73;
+  color: #fff !important;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .015em;
+  line-height: 1.2;
+  box-shadow: 0 3px 12px rgba(9, 30, 64, .19);
+  pointer-events: none;
+  transform: none !important;
+  white-space: nowrap;
+}
+
+.ys21-course-photo>.ys38-award-badge,
+.v735-course-photo>.ys38-award-badge {
+  top: 14px;
+  left: 14px;
+}
+
+.ys47-locations .ys38-award-badge {
+  position: absolute !important;
+  top: 13px !important;
+  left: 13px !important;
+  z-index: 2 !important;
+  background: #113a79 !important;
+  color: white !important;
+  border-radius: 9px !important;
+  padding: 8px 11px !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+}
+
+.ys21-course-card .ys38-award-badge,
+.v735-course-card .ys38-award-badge {
+  top: 14px !important;
+  left: 14px !important;
+  right: auto !important;
+  font-size: 13px !important;
+  padding: 8px 12px !important;
+  z-index: 7 !important;
+  max-width: calc(100% - 85px) !important;
+}
+
+.ys21-course-photo:has(>.ys38-award-badge)>.ys21-category,
+.v735-course-photo:has(>.ys38-award-badge)>.v735-badge {
+  left: auto !important;
+  right: 14px !important;
+  max-width: 45%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ys21-course-photo>.ys21-category,
+.v735-course-photo>.v735-badge,
+.ys139 .ys139-tag,
+.ys141 .ys139-tag {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  background: #071b39 !important;
+  font-weight: 600 !important;
+  text-shadow: none !important;
+}
+
+.ys47-locations .ys21-category {
+  position: absolute !important;
+  bottom: 14px !important;
+  left: 14px !important;
+  background: #11294c !important;
+  color: white !important;
+  padding: 8px 12px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  text-transform: uppercase !important;
+  letter-spacing: .04em !important;
+  font-weight: 800 !important;
+}
+
+.ys21-course-card .ys21-category,
+.v735-course-card .v735-badge {
+  bottom: 12px !important;
+  right: 12px !important;
+  left: auto !important;
+  top: auto !important;
+  max-width: 65% !important;
+}
+
+.ys47-locations .ys21-course-content {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 !important;
+  padding: 20px 10px 12px !important;
+}
+
+.ys47-locations .loc-city-card .ys21-course-content {
+  padding: 24px 16px 17px !important;
+}
+
+.ys47-locations .loc46-course-grid .ys21-course-content {
+  padding: 25px 18px 18px !important;
+}
+
+.ys47-locations .ys21-course-content h3 {
+  font-size: clamp(23px, 2vw, 31px) !important;
+  line-height: 1.14 !important;
+  letter-spacing: -.04em !important;
+  font-weight: 900 !important;
+  color: #0a1833 !important;
+  margin: 0 0 14px !important;
+}
+
+.ys47-locations .loc46-course-grid .ys21-course-content h3 {
+  font-size: clamp(27px, 2.25vw, 38px) !important;
+}
+
+.ys47-locations .ys21-course-content>p {
+  font-size: 16px !important;
+  line-height: 1.6 !important;
+  color: #51637b !important;
+  font-weight: 600 !important;
+  margin: 0 0 20px !important;
+}
+
+.ys47-locations .loc46-course-grid .ys21-course-content>p {
+  font-size: clamp(17px, 1.15vw, 20px) !important;
+}
+
+.ys47-locations .ys21-tags {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 7px !important;
+  margin: auto 0 16px !important;
+}
+
+.ys47-locations .ys21-tags span {
+  background: #eef5ff !important;
+  color: #365271 !important;
+  border: 1px solid #dce9f7 !important;
+  border-radius: 999px !important;
+  padding: 7px 10px !important;
+  font-size: 12px !important;
+  font-weight: 750 !important;
+}
+
+.ys47-locations .loc46-course-grid .ys21-tags span {
+  font-size: 13px !important;
+  padding: 9px 13px !important;
+}
+
+.ys47-locations #yl-course-grid .ys49-career-info {
+  border-top: 1px solid #dce6f4;
+  margin: 19px 0 16px;
+  padding-top: 17px;
+}
+
+.ys47-locations #yl-course-grid .ys49-career-title {
+  font: 800 15px / 1.4 Montserrat, Arial, sans-serif;
+  color: #0b1c3b;
+  margin-bottom: 7px;
+}
+
+.ys47-locations #yl-course-grid .ys49-jobs {
+  font-size: 15px !important;
+  line-height: 1.7 !important;
+  color: #4b607c !important;
+  margin: 0 0 14px !important;
+}
+
+.ys47-locations #yl-course-grid .ys49-salary {
+  background: #edf4fd;
+  border: 1px solid #d6e5f7;
+  border-radius: 17px;
+  padding: 13px 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+:where(.ys21-course-card) .ys21-salary,
+:where(.ys144-course-card) .ys144-course-note,
+:where(#yl-course-grid) .ys49-salary,
+:where(.ys141) .ys141-salary {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  margin-top: 14px !important;
+  margin-bottom: 14px !important;
+}
+
+.ys21-course-card .ys21-salary small,
+.ys144-course-card .ys144-course-note small,
+#yl-course-grid .ys49-salary span,
+.ys141 .ys141-salary small {
+  font-size: clamp(15px, 1.05vw, 17px) !important;
+  font-weight: 650 !important;
+  color: #e56700 !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0 !important;
+  margin: 0 !important;
+}
+
+.ys21-course-card .ys21-salary strong,
+.ys144-course-card .ys144-course-note strong,
+#yl-course-grid .ys49-salary strong,
+.ys141 .ys141-salary b {
+  color: #0754cf !important;
+  font-size: clamp(18px, 1.35vw, 23px) !important;
+  font-weight: 750 !important;
+  line-height: 1.25 !important;
+  overflow-wrap: anywhere;
+}
+
+.ys47-locations .ys21-actions {
+  display: flex !important;
+  gap: 9px !important;
+  flex-wrap: wrap !important;
+  margin-top: auto !important;
+}
+
+.ys47-locations .loc-city-card .loc-city-button {
+  font-size: 15px !important;
+  padding: 15px 23px !important;
+}
+
+.ys47-locations .loc46-course-grid .ys21-actions a {
+  font-size: 15px !important;
+  padding: 15px 23px !important;
+}
+
+body.ys262-type :is(button, .btn) {
+  font-weight: 600 !important;
+}
+
+body.ys262-type :is(nav, header, footer, button, .btn, input, select, textarea, label, table, option),
+body.ys262-type :is(nav, header, footer, button, .btn, input, select, textarea, label, table) *,
+body.ys262-type :is(.course-card, .hcard, .ys139-card, .ys141-card, .ys-social-contact) :is(b, strong, h2, h3, h4),
+body.ys262-type :is(.ys130-finder, .ys130-finder *) {
+  font-family: var(--ys262-sans) !important;
+}
+
+.ys47-locations .ys21-blue,
+.ys47-locations .btn-blue {
+  background: linear-gradient(180deg, #176cf2, #07379f) !important;
+  color: white !important;
+  box-shadow: 0 9px 18px rgba(12, 70, 174, .19) !important;
+}
+
+.ys47-locations .ys21-orange,
+.ys47-locations .btn-orange {
+  background: linear-gradient(180deg, #ff8900, #e65b00) !important;
+  color: white !important;
+  box-shadow: 0 9px 18px rgba(212, 82, 8, .17) !important;
+}
+
+.ys47-locations .ys21-blue,
+.ys47-locations .ys21-orange,
+.ys47-locations a.btn,
+.ys47-locations .v705-card a.btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-decoration: none !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  padding: 12px 18px !important;
+  font-size: 14px !important;
+  line-height: 1.2 !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+  white-space: normal !important;
+}
+
+.ys47-locations :is(.loc46-city-grid, .loc46-course-grid) .ys21-course-card:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 24px 52px rgba(16, 48, 86, .16) !important;
+  border-color: rgba(16, 48, 86, .2) !important;
+}
+
+.ys47-locations :is(.loc46-city-grid, .loc46-course-grid) .ys21-course-card:hover .ys21-course-photo img {
+  transform: scale(1.05) !important;
+}
+
+@media (max-width: 1024px) {
+  .ys47-locations .ys47-section {
+    padding: clamp(48px, 6vw, 72px) 0;
+  }
+
+  .ys47-locations .ys48-editorial-head {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+    margin-bottom: 26px !important;
+  }
+
+  .ys47-locations .ys48-editorial-head>p {
+    grid-column: 1 !important;
+    max-width: 680px !important;
+    margin: 0 !important;
+  }
+
+  .ys47-locations :is(.loc46-city-grid, .loc46-course-grid) {
+    gap: 20px !important;
+  }
+
+  .ys47-locations :is(.loc-city-card, .loc46-course-grid) .ys21-course-photo {
+    height: clamp(210px, 28vw, 320px) !important;
+  }
+
+  .loc-hero-inner,
+  .funding-band,
+  .final-cta {
+    grid-template-columns: 1fr !important;
+  }
+
+  .final-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 900px) {
+  .loc-head {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+  }
+
+  .compare-wrap table {
+    min-width: 620px;
+  }
+}
+
+@media (max-width: 760px) {
+  .ys47-locations .ys47-section,
+  .ys47-locations .ys47-blue {
+    padding: 40px 0 !important;
+  }
+
+  .ys47-locations .sbj,
+  .ys47-locations .v705-wrap,
+  .ys47-locations .ys24-stories .container,
+  .ys47-locations .v705-sec>.container {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .ys47-locations .ys48-editorial-head {
+    gap: 12px !important;
+    margin-bottom: 20px !important;
+  }
+
+  .ys47-locations .ys48-editorial-head h2 {
+    font-size: clamp(28px, 8vw, 38px) !important;
+    line-height: 1.08 !important;
+  }
+
+  .ys47-locations .ys48-editorial-head>p {
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+  }
+
+  .ys47-locations :is(.loc46-city-grid, .loc46-course-grid) {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+    margin-top: 22px !important;
+  }
+
+  .ys47-locations :is(.loc-city-card, .loc46-course-grid .ys21-course-card) {
+    padding: 10px !important;
+    border-radius: 22px !important;
+  }
+
+  .ys47-locations :is(.loc-city-card, .loc46-course-grid) .ys21-course-photo {
+    height: clamp(168px, 38vw, 210px) !important;
+    border-radius: 16px !important;
+  }
+
+  .ys47-locations .loc-city-card .ys21-course-content {
+    padding: 14px 10px 8px !important;
+  }
+
+  .ys47-locations .loc-city-card .ys21-course-content h3 {
+    font-size: 22px !important;
+    margin: 0 0 8px !important;
+  }
+
+  .ys47-locations .loc-city-card .ys21-course-content>p {
+    font-size: 14.5px !important;
+    margin: 0 0 14px !important;
+  }
+
+  .ys47-locations .loc46-course-grid .ys21-course-content {
+    padding: 14px 10px 8px !important;
+  }
+
+  .ys47-locations .loc46-course-grid .ys21-course-content h3 {
+    font-size: clamp(20px, 5.8vw, 24px) !important;
+    margin: 0 0 8px !important;
+  }
+
+  .ys47-locations .loc46-course-grid .ys21-course-content>p {
+    font-size: 14.5px !important;
+    margin: 0 0 12px !important;
+  }
+
+  .ys47-locations .loc46-course-grid .ys21-tags {
+    margin: 0 0 12px !important;
+  }
+
+  .ys47-locations .loc46-course-grid .ys21-tags span {
+    font-size: 12px !important;
+    padding: 6px 10px !important;
+  }
+
+  .ys47-locations #yl-course-grid .ys49-career-info {
+    margin: 10px 0 12px !important;
+    padding-top: 12px !important;
+  }
+
+  .ys47-locations #yl-course-grid .ys49-jobs {
+    font-size: 13.5px !important;
+    margin: 0 0 10px !important;
+  }
+
+  .ys47-locations #yl-course-grid .ys49-salary {
+    margin-top: 8px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .ys47-locations .loc-city-card .loc-city-button,
+  .ys47-locations .loc46-course-grid .ys21-actions a {
+    width: auto !important;
+    font-size: 13.5px !important;
+    padding: 11px 18px !important;
   }
 }

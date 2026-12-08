@@ -3,6 +3,7 @@ import "@/app/degrees/degrees.css";
 
 import { getMediaUrl } from "@/lib/utils";
 import React from "react";
+import { LocationsMapPanel } from "./LocationsMapPanel";
 
 interface BannerProps {
   slug: string;
@@ -40,6 +41,48 @@ export async function Banner({
   isGuideHero
 }: BannerProps) {
   const banner = await getBannerBySlug(slug);
+
+  if (slug === "study-locations") {
+    const bgUrl =
+      (banner?.isActive && getMediaUrl(banner?.background?.imageUrl, banner?.fullImageUrl)) ||
+      fallbackBgImage ||
+      "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2200&q=85";
+    const eyebrow =
+      (banner?.isActive && banner?.leftContent?.badgeText) ||
+      fallbackBadgeText ||
+      "Study locations · YStudy";
+    const title =
+      (banner?.isActive && banner?.leftContent?.title) ||
+      fallbackTitle ||
+      "Find a degree that fits where you live.";
+    const description =
+      (banner?.isActive && banner?.leftContent?.description) ||
+      fallbackDescription ||
+      "Explore study locations, discover relevant courses and consider how attendance and travel fit around your life.";
+
+    return (
+      <section className="sbjhero ys227-sbjhero">
+        <img alt="" className="bg" src={bgUrl} />
+        <div className="sc"></div>
+        <div className="in ys227-hero-inner">
+          <span className="eyebrow">{eyebrow}</span>
+          <h1>{title}</h1>
+          <p className="lead">{description}</p>
+          {children || (
+            <div className="btnrow">
+              <a className="sbtn white" href="#explore-cities">
+                Explore locations ↓
+              </a>
+              <a className="sbtn ghost" href="#courses">
+                Find courses
+              </a>
+            </div>
+          )}
+        </div>
+        <LocationsMapPanel />
+      </section>
+    );
+  }
 
   const isGuideHeroActive = isGuideHero || banner?.rightCard?.layoutType === "guide-hero" || fallbackRightCard?.layoutType === "guide-hero";
 

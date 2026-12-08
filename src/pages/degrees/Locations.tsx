@@ -3,7 +3,6 @@ import { getCMSPageContent } from "@/services/cms.service";
 import { getStudentStoriesList } from "@/services/student-story.service";
 import { Banner } from "@/components/ui/Banner";
 import LocationsBody from "@/components/locations/LocationsBody";
-import Link from "next/link";
 
 export default async function Locations() {
   const [data, studentStories] = await Promise.all([
@@ -27,19 +26,16 @@ export default async function Locations() {
     <main className="locations-page">
       {/* HERO SECTION DYNAMIZED WITH BANNER MODULE */}
       <Banner
-        slug="locations"
-        fallbackTitle="Study Locations Across England"
-        fallbackDescription="Find flexible degree opportunities in cities that work for real adult life. Start with location, choose your subject, then compare funding, timetable and course options."
-        fallbackBadgeText="📍 Study Locations"
+        slug="study-locations"
+        fallbackTitle="Find a degree that fits where you live."
+        fallbackDescription="Explore study locations, discover relevant courses and consider how attendance and travel fit around your life."
+        fallbackBadgeText="Study locations · YStudy sdf"
         fallbackBgImage="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2200&q=85"
         fallbackRightCard={fallbackRightCard}
       >
-        <div style={{ textAlign: "left", width: "100%" }}>
-          <div className="loc-actions" style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "24px" }}>
-            <Link className="btn blue" href="/degrees#results">Search degrees</Link>
-            <Link className="btn blue" href="/tools/eligibility-checker">Check eligibility</Link>
-            <Link className="btn orange" href="/apply">Apply with YStudy</Link>
-          </div>
+        <div className="btnrow">
+          <a className="sbtn white" href="#explore-cities">Explore locations ↓</a>
+          <a className="sbtn ghost" href="#courses">Find courses</a>
         </div>
       </Banner>
 

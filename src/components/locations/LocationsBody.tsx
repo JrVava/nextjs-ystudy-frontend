@@ -64,7 +64,7 @@ export default function LocationsBody({ data, initialStories }: LocationsBodyPro
   useEffect(() => {
     async function fetchSubjects() {
       try {
-        const subjects = await getSubjects(6);
+        const subjects = await getSubjects();
         if (subjects && subjects.length > 0) {
           setDynamicSubjects(subjects);
         }
@@ -216,7 +216,7 @@ export default function LocationsBody({ data, initialStories }: LocationsBodyPro
       }
     });
   }
-
+  console.log("data?.section_3", dynamicSubjects)
   const subjectsToRender = data?.section_3?.subjects || (dynamicSubjects.length > 0 ? dynamicSubjects : [
     { title: "Business", description: "Management, marketing, leadership", image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=80" },
     { title: "Health & Care", description: "Care, wellbeing, leadership", image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=700&q=80" },
@@ -227,65 +227,28 @@ export default function LocationsBody({ data, initialStories }: LocationsBodyPro
   ]);
 
   return (
-    <>
-      {/* FLOAT GRID SECTION */}
-      <section className="loc-float">
-        <div className="wrap loc-float-grid">
-          {cities.map((city: any) => (
-            <a
-              key={city.id}
-              className="loc-float-card"
-              href={`#${city.id}`}
-              onClick={(e) => {
-                e.preventDefault();
-                setActiveTab(city.id);
-                document.getElementById("courses")?.scrollIntoView({ behavior: "smooth" });
-              }}
-            >
-              <img src={city.image} alt={city.name} />
-              <div className="in">
-                <b>{city.name}</b>
-                <span>{city.floatDescription}</span>
-                <em>View {city.name}</em>
-              </div>
-            </a>
-          ))}
-        </div>
-      </section>
-
+    <div className="ys47-locations">
       {/* CITIES EXPANSION CARDS */}
       {data?.section_2 !== undefined && data?.section_2?.status !== false && (
-        <section className="loc-section" id="cities">
-          <div className="wrap">
-            <div className="loc-head">
-              <div>
-                <span className="eyebrow">{data?.section_2?.badge || "Study by city"}</span>
-                <h2>{data?.section_2?.title || "Start with the place you can actually attend."}</h2>
-              </div>
-              <p>{data?.section_2?.description || "Location is not a detail for mature students. It decides your commute, timetable, costs and whether the course is realistic around work and family."}</p>
+        <section className="ys47-section ys47-cream" id="explore-cities">
+          <div className="sbj">
+            <div className="sbj-head ys48-editorial-head">
+              <span className="kicker">{data?.section_2?.badge}</span>
+              <h2>{data?.section_2?.title}</h2>
+              <p>{data?.section_2?.description}</p>
             </div>
-            <div className="city-grid">
+            <div className="ys21-business-course-grid loc46-city-grid">
               {cities.map((city: any) => (
-                <article key={city.id} className="city-card" id={city.id}>
-                  <img src={city.gridImage || city.image} alt={city.name} />
-                  <div className="city-in">
+                <article className="ys21-course-card loc-city-card ys48-city-card" key={city.id}>
+                  <div className="ys21-course-photo">
+                    <img loading="lazy" src={city.gridImage || city.image} alt={city.name} />
+                  </div>
+                  <div className="ys21-course-content">
                     <h3>{city.name}</h3>
                     <p>{city.gridDescription}</p>
-                    <div className="loc-badges">
-                      {city.badges?.map((badge: string, bIdx: number) => (
-                        <span key={bIdx} className="loc-badge">{badge}</span>
-                      ))}
-                    </div>
-                    <button
-                      type="button"
-                      className="loc-btn orange"
-                      onClick={() => {
-                        setActiveTab(city.id);
-                        document.getElementById("courses")?.scrollIntoView({ behavior: "smooth" });
-                      }}
-                    >
-                      {city.buttonText || `Explore ${city.name} courses`}
-                    </button>
+                    <div className="ys21-actions"><button aria-label={`Explore course examples for ${city.name}`}
+                      className="ys21-blue loc-city-button" data-city-select={city.name} type="button">Explore courses
+                      →</button></div>
                   </div>
                 </article>
               ))}
@@ -293,180 +256,213 @@ export default function LocationsBody({ data, initialStories }: LocationsBodyPro
           </div>
         </section>
       )}
-
       {/* CHOOSE SUBJECT ENTRY POINTS */}
-      {data?.section_3 !== undefined && data?.section_3?.status !== false && (
-        <section className="loc-section soft" id="subjects">
-          <div className="wrap">
-            <div className="loc-head">
+      {
+        data?.section_3 !== undefined && data?.section_3?.status !== false && (
+          <div className="ys47-blue">
+            <div className="loc-head sbj">
               <div>
-                <span className="eyebrow">{data?.section_3?.badge || "Choose subject"}</span>
+                <span className="eyebrow-new">{data?.section_3?.badge || "Choose subject"}</span>
                 <h2>{data?.section_3?.title || "Then choose the subject that fits your future."}</h2>
               </div>
               <p>{data?.section_3?.description || "Use these subject groups as simple entry points into course results. No extra submenu, no duplicated pathways — just city, subject and relevant courses."}</p>
             </div>
-            <div className="subject-grid">
+            <div className="ys21-business-course-grid loc46-course-grid sbj" id="yl-course-grid">
               {subjectsToRender.map((s: any, idx: number) => (
-                <a key={idx} className="subject-card" href="#courses" onClick={(e) => {
-                  e.preventDefault();
-                  document.getElementById("courses")?.scrollIntoView({ behavior: "smooth" });
-                }}>
-                  <img src={s.fullImageUrl || s.image} alt={s.title} />
-                  <div className="in">
-                    <b>{s.title}</b>
-                    <span>{s.description}</span>
+                <article className="ys21-course-card yl-course ys48-large-course" key={idx} data-name={s.title}
+                  data-subject={s.title}>
+                  <div className="ys21-course-photo ys38-course-image">
+                    <img alt={s.title} loading="lazy" src={s.fullImageUrl || s.image} />
+                    <span className="ys38-award-badge">BA (Hons)</span>
+                    <span className="ys21-category">Business</span>
                   </div>
-                </a>
+                  <div className="ys21-course-content">
+                    <h3>{s.title}</h3>
+                    <p>{s.description}</p>
+                    <div className="ys21-tags">
+                      {s?.tags?.map((items: string, itemKey: number) => (
+                        <span key={itemKey}>{items}</span>
+                      ))}
+                    </div>
+                    <div className="ys49-career-info">
+                      <div className="ys49-career-title">Potential career paths</div>
+                      <p className="ys49-jobs">Business analyst · Project coordinator · Operations manager</p>
+                      <div className="ys49-salary">
+                        <span>Indicative UK annual salary range</span>
+                        <strong>{s?.salary}</strong>
+                      </div>
+                    </div>
+                    <div className="ys21-actions">
+                      <Link
+                        className="ys21-blue"
+                        href={s?.slug ? `/degrees/course/${s.slug}` : "/degrees"}
+                      >
+                        View course →
+                      </Link>
+                      <Link className="ys21-orange" href="/apply">Ask to apply</Link>
+                    </div>
+                  </div>
+                </article>
               ))}
             </div>
           </div>
-        </section>
-      )}
+        )
+      }
 
       {/* RESULTS TABS & CAROUSEL */}
-      {data?.section_4 !== undefined && data?.section_4?.status !== false && (
-        <section className="loc-section" id="courses">
-          <div className="wrap">
-            <div className="loc-head">
-              <div>
-                <span className="eyebrow">{data?.section_4?.badge || "Course results"}</span>
-                <h2>{data?.section_4?.title || "Available courses by location."}</h2>
+      {
+        data?.section_4 !== undefined && data?.section_4?.status !== false && (
+          <section className="loc-section" id="courses">
+            <div className="wrap">
+              <div className="loc-head">
+                <div>
+                  <span className="eyebrow">{data?.section_4?.badge || "Course results"}</span>
+                  <h2>{data?.section_4?.title || "Available courses by location."}</h2>
+                </div>
+                <p>{data?.section_4?.description || "Use these as quick entry points into the full Search Degrees page. Each card uses the same course-card logic: photo, location, timetable, funding, value and clear action buttons."}</p>
               </div>
-              <p>{data?.section_4?.description || "Use these as quick entry points into the full Search Degrees page. Each card uses the same course-card logic: photo, location, timetable, funding, value and clear action buttons."}</p>
-            </div>
 
-            <LocationResultsCarousel
-              cities={cities}
-              coursesData={formattedCoursesData}
-              activeTab={activeTab}
-              onTabChange={setActiveTab}
-            />
-          </div>
-        </section>
-      )}
+              <LocationResultsCarousel
+                cities={cities}
+                coursesData={formattedCoursesData}
+                activeTab={activeTab}
+                onTabChange={setActiveTab}
+              />
+            </div>
+          </section>
+        )
+      }
 
       {/* QUICK LOCATION COMPARISON MATRIX */}
-      {data?.section_5 !== undefined && data?.section_5?.status !== false && (
-        <section className="loc-section soft" id="compare-locations">
-          <div className="wrap">
-            <div className="loc-head">
-              <div>
-                <span className="eyebrow">{data?.section_5?.badge || "Compare"}</span>
-                <h2>{data?.section_5?.title || "Compare locations quickly."}</h2>
+      {
+        data?.section_5 !== undefined && data?.section_5?.status !== false && (
+          <section className="loc-section soft" id="compare-locations">
+            <div className="wrap">
+              <div className="loc-head">
+                <div>
+                  <span className="eyebrow">{data?.section_5?.badge || "Compare"}</span>
+                  <h2>{data?.section_5?.title || "Compare locations quickly."}</h2>
+                </div>
+                <p>{data?.section_5?.description || "One clean comparison only — no repeated city content. This helps students decide where to focus before speaking to an adviser."}</p>
               </div>
-              <p>{data?.section_5?.description || "One clean comparison only — no repeated city content. This helps students decide where to focus before speaking to an adviser."}</p>
-            </div>
-            <div className="compare-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    {(data?.section_5?.comparison_table?.headers || ["Location", "Popular subjects", "Foundation routes", "Evening / weekend", "Best for"]).map((h: string, idx: number) => (
-                      <th key={idx}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {(data?.section_5?.comparison_table?.rows || [
-                    { location: "London", subjects: "Business, Health, Data, Construction", foundation: "Yes", weekend: "Yes", best: "Largest course choice" },
-                    { location: "Birmingham", subjects: "Business, Health, Construction", foundation: "Yes", weekend: "Yes", best: "Central England learners" },
-                    { location: "Manchester", subjects: "Business, Health, Data", foundation: "Yes", weekend: "Yes", best: "Northern working adults" },
-                    { location: "Leeds", subjects: "Business, Finance, Digital", foundation: "Yes", weekend: "Check route", best: "Business and finance-focused learners" }
-                  ]).map((row: any, idx: number) => {
-                    const renderCell = (val: string, k: string) => {
-                      if (val === "Yes" || val?.startsWith("✓")) {
-                        return <td key={k} className="yes">{val}</td>;
+              <div className="compare-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      {(data?.section_5?.comparison_table?.headers || ["Location", "Popular subjects", "Foundation routes", "Evening / weekend", "Best for"]).map((h: string, idx: number) => (
+                        <th key={idx}>{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(data?.section_5?.comparison_table?.rows || [
+                      { location: "London", subjects: "Business, Health, Data, Construction", foundation: "Yes", weekend: "Yes", best: "Largest course choice" },
+                      { location: "Birmingham", subjects: "Business, Health, Construction", foundation: "Yes", weekend: "Yes", best: "Central England learners" },
+                      { location: "Manchester", subjects: "Business, Health, Data", foundation: "Yes", weekend: "Yes", best: "Northern working adults" },
+                      { location: "Leeds", subjects: "Business, Finance, Digital", foundation: "Yes", weekend: "Check route", best: "Business and finance-focused learners" }
+                    ]).map((row: any, idx: number) => {
+                      const renderCell = (val: string, k: string) => {
+                        if (val === "Yes" || val?.startsWith("✓")) {
+                          return <td key={k} className="yes">{val}</td>;
+                        }
+                        return <td key={k}>{val}</td>;
+                      };
+                      const cells = [];
+                      if (row.location !== undefined) {
+                        cells.push(<td key="loc">{row.location}</td>);
+                        cells.push(<td key="sub">{row.subjects}</td>);
+                        cells.push(renderCell(row.foundation, "found"));
+                        cells.push(renderCell(row.weekend, "week"));
+                        cells.push(<td key="best">{row.best}</td>);
+                      } else {
+                        cells.push(<td key="matter">{row.matter}</td>);
+                        cells.push(renderCell(row.london, "lon"));
+                        cells.push(renderCell(row.birmingham, "bir"));
+                        cells.push(renderCell(row.manchester, "man"));
+                        cells.push(renderCell(row.leeds, "lee"));
                       }
-                      return <td key={k}>{val}</td>;
-                    };
-                    const cells = [];
-                    if (row.location !== undefined) {
-                      cells.push(<td key="loc">{row.location}</td>);
-                      cells.push(<td key="sub">{row.subjects}</td>);
-                      cells.push(renderCell(row.foundation, "found"));
-                      cells.push(renderCell(row.weekend, "week"));
-                      cells.push(<td key="best">{row.best}</td>);
-                    } else {
-                      cells.push(<td key="matter">{row.matter}</td>);
-                      cells.push(renderCell(row.london, "lon"));
-                      cells.push(renderCell(row.birmingham, "bir"));
-                      cells.push(renderCell(row.manchester, "man"));
-                      cells.push(renderCell(row.leeds, "lee"));
-                    }
-                    return (
-                      <tr key={idx}>
-                        {cells}
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+                      return (
+                        <tr key={idx}>
+                          {cells}
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
             </div>
-          </div>
-        </section>
-      )}
+          </section>
+        )
+      }
 
       {/* SFE ENTITLEMENT DETAILS BAND */}
-      {data?.section_6 !== undefined && data?.section_6?.status !== false && (
-        <section className="loc-section" id="funding">
-          <div className="wrap">
-            <div className="funding-band" style={{ textAlign: "left" }}>
-              <div>
-                <h2>{data?.section_6?.title || "Funding may be available wherever you study."}</h2>
-                <p>{data?.section_6?.description || "Eligible students may be able to access Tuition Fee Loan and Maintenance Loan support. YStudy can help you check your route before you apply."}</p>
-                <div className="loc-actions">
-                  <Link className="loc-btn orange" href="/tools/eligibility-checker">
-                    Check eligibility
+      {
+        data?.section_6 !== undefined && data?.section_6?.status !== false && (
+          <section className="loc-section" id="funding">
+            <div className="wrap">
+              <div className="funding-band" style={{ textAlign: "left" }}>
+                <div>
+                  <h2>{data?.section_6?.title || "Funding may be available wherever you study."}</h2>
+                  <p>{data?.section_6?.description || "Eligible students may be able to access Tuition Fee Loan and Maintenance Loan support. YStudy can help you check your route before you apply."}</p>
+                  <div className="loc-actions">
+                    <Link className="loc-btn orange" href="/tools/eligibility-checker">
+                      Check eligibility
+                    </Link>
+                    <Link className="loc-btn white" href="/funding">
+                      Funding guide
+                    </Link>
+                  </div>
+                </div>
+                <div className="funding-cards">
+                  {(data?.section_6?.card || [
+                    { title: "Tuition Fee Loan", cost: "£9,790" },
+                    { title: "Maintenance Loan", cost: "Up to £14,135" }
+                  ]).map((c: any, idx: number) => (
+                    <div className="fund-card" key={idx}>
+                      <small>{c.title}</small>
+                      <b>{c.cost}</b>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        )
+      }
+
+      {/* STUDENT STORIES */}
+      {
+        data?.section_7 !== undefined && data?.section_7?.status !== false && (
+          <LocationStories data={data?.section_7} stories={stories} />
+        )
+      }
+
+      {/* FINAL CALL TO ACTION */}
+      {
+        data?.section_8 !== undefined && data?.section_8?.status !== false && (
+          <section className="loc-section">
+            <div className="wrap">
+              <div className="final-cta" style={{ textAlign: "left" }}>
+                <div>
+                  <h2>{data?.section_8?.title || "Ready to choose your location?"}</h2>
+                  <p>{data?.section_8?.description || "Search degrees, check funding and apply with free YStudy guidance."}</p>
+                </div>
+                <div className="final-actions">
+                  <Link className="loc-btn blue" href="/degrees#results">
+                    Search degrees
                   </Link>
-                  <Link className="loc-btn white" href="/funding">
-                    Funding guide
+                  <Link className="loc-btn orange" href="/apply">
+                    Apply with YStudy
+                  </Link>
+                  <Link className="loc-btn navy" href="/lead/adviser-call">
+                    Book adviser
                   </Link>
                 </div>
               </div>
-              <div className="funding-cards">
-                {(data?.section_6?.card || [
-                  { title: "Tuition Fee Loan", cost: "£9,790" },
-                  { title: "Maintenance Loan", cost: "Up to £14,135" }
-                ]).map((c: any, idx: number) => (
-                  <div className="fund-card" key={idx}>
-                    <small>{c.title}</small>
-                    <b>{c.cost}</b>
-                  </div>
-                ))}
-              </div>
             </div>
-          </div>
-        </section>
-      )}
-
-      {/* STUDENT STORIES */}
-      {data?.section_7 !== undefined && data?.section_7?.status !== false && (
-        <LocationStories data={data?.section_7} stories={stories} />
-      )}
-
-      {/* FINAL CALL TO ACTION */}
-      {data?.section_8 !== undefined && data?.section_8?.status !== false && (
-        <section className="loc-section">
-          <div className="wrap">
-            <div className="final-cta" style={{ textAlign: "left" }}>
-              <div>
-                <h2>{data?.section_8?.title || "Ready to choose your location?"}</h2>
-                <p>{data?.section_8?.description || "Search degrees, check funding and apply with free YStudy guidance."}</p>
-              </div>
-              <div className="final-actions">
-                <Link className="loc-btn blue" href="/degrees#results">
-                  Search degrees
-                </Link>
-                <Link className="loc-btn orange" href="/apply">
-                  Apply with YStudy
-                </Link>
-                <Link className="loc-btn navy" href="/lead/adviser-call">
-                  Book adviser
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-    </>
+          </section>
+        )
+      }
+    </div >
   );
 }
