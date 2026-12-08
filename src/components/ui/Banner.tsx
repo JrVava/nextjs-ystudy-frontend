@@ -1,9 +1,104 @@
-import { getBannerBySlug } from "@/services/banner.service";
+import { getBannerBySlug, type BannerData } from "@/services/banner.service";
 import "@/app/degrees/degrees.css";
 
 import { getMediaUrl } from "@/lib/utils";
 import React from "react";
 import { LocationsMapPanel } from "./LocationsMapPanel";
+
+const DEFAULT_BANNER_IMAGE =
+  "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2200&q=85";
+
+function isVideoMediaUrl(url?: string | null): boolean {
+  if (!url) return false;
+  if (url.startsWith("data:video/")) return true;
+  const cleanUrl = url.split(/[?#]/)[0].toLowerCase();
+  return /\.(mp4|webm|ogg|ogv|mov|m4v)$/.test(cleanUrl);
+}
+
+function resolveBannerMedia(
+  banner: BannerData | null,
+  fallbackBgImage?: string,
+  fallbackBgVideo?: string,
+  defaultImage: string = ""
+): { imageUrl: string; videoUrl: string; posterUrl?: string } {
+  const fallbackImg = fallbackBgImage && !isVideoMediaUrl(fallbackBgImage) ? fallbackBgImage : "";
+  const fallbackVid =
+    fallbackBgVideo || (fallbackBgImage && isVideoMediaUrl(fallbackBgImage) ? fallbackBgImage : "");
+
+  if (banner?.isActive) {
+    const explicitVideo = getMediaUrl(
+      banner.background?.videoUrl,
+      banner.background?.fullVideoUrl || banner.fullVideoUrl
+    );
+    const primaryMedia = getMediaUrl(banner.background?.imageUrl, banner.fullImageUrl);
+
+    if (explicitVideo) {
+      return {
+        videoUrl: explicitVideo,
+        imageUrl: "",
+        posterUrl: !isVideoMediaUrl(primaryMedia) ? primaryMedia || fallbackImg || undefined : fallbackImg || undefined,
+      };
+    }
+
+    if (primaryMedia) {
+      if (banner.background?.mediaType === "video" || isVideoMediaUrl(primaryMedia)) {
+        return {
+          videoUrl: primaryMedia,
+          imageUrl: "",
+          posterUrl: fallbackImg || undefined,
+        };
+      }
+      return { videoUrl: "", imageUrl: primaryMedia };
+    }
+  }
+
+  if (fallbackVid) {
+    return {
+      videoUrl: fallbackVid,
+      imageUrl: "",
+      posterUrl: fallbackImg || undefined,
+    };
+  }
+
+  return {
+    videoUrl: "",
+    imageUrl: fallbackImg || defaultImage,
+  };
+}
+
+function BannerBackgroundMedia({
+  className,
+  imageUrl,
+  videoUrl,
+  posterUrl,
+}: {
+  className: string;
+  imageUrl: string;
+  videoUrl: string;
+  posterUrl?: string;
+}) {
+  if (videoUrl) {
+    return (
+      <video
+        className={className}
+        src={videoUrl}
+        poster={posterUrl}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-hidden="true"
+      />
+    );
+  }
+
+  if (imageUrl) {
+    return <img className={className} src={imageUrl} alt="" />;
+  }
+
+  return null;
+}
 
 interface BannerProps {
   slug: string;
@@ -12,6 +107,7 @@ interface BannerProps {
   fallbackDescription?: string;
   fallbackBadgeText?: string;
   fallbackBgImage?: string;
+  fallbackBgVideo?: string;
   fallbackRightCard?: {
     layoutType: 'stacked-cards' | 'stats-highlight' | 'grid-2x2' | 'list-items' | 'guide-hero' | 'none';
     title?: string;
@@ -36,17 +132,14 @@ export async function Banner({
   fallbackDescription,
   fallbackBadgeText,
   fallbackBgImage,
+  fallbackBgVideo,
   fallbackRightCard,
   childrenPosition,
   isGuideHero
 }: BannerProps) {
   const banner = await getBannerBySlug(slug);
-
   if (slug === "study-locations") {
-    const bgUrl =
-      (banner?.isActive && getMediaUrl(banner?.background?.imageUrl, banner?.fullImageUrl)) ||
-      fallbackBgImage ||
-      "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2200&q=85";
+    const media = resolveBannerMedia(banner, fallbackBgImage, fallbackBgVideo, DEFAULT_BANNER_IMAGE);
     const eyebrow =
       (banner?.isActive && banner?.leftContent?.badgeText) ||
       fallbackBadgeText ||
@@ -62,7 +155,7 @@ export async function Banner({
 
     return (
       <section className="sbjhero ys227-sbjhero">
-        <img alt="" className="bg" src={bgUrl} />
+        <BannerBackgroundMedia className="bg" {...media} />
         <div className="sc"></div>
         <div className="in ys227-hero-inner">
           <span className="eyebrow">{eyebrow}</span>
@@ -133,7 +226,12 @@ export async function Banner({
       ? "Compare courses, Student Finance and flexible study routes before you apply — built for mature students and career changers."
       : "Access professional guidance and find flexible pathways matching your personal work and life schedules.");
     const eyebrow = fallbackBadgeText || (isHome ? "Free guidance for working adults" : "YStudy Portal");
-    const bgImage = fallbackBgImage || "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2000&q=85";
+    const media = resolveBannerMedia(
+      null,
+      fallbackBgImage,
+      fallbackBgVideo,
+      "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2000&q=85"
+    );
 
     const renderInLeft = childrenPosition === 'left' || isHome;
     const renderInBottom = !renderInLeft;
@@ -143,7 +241,7 @@ export async function Banner({
 
     return (
       <section className={`hhero${(!hasLeft && !hasRight) ? ' only-bg' : ''}${hasLeft && !hasRight ? ' only-left' : ''}`}>
-        <img className="hbg" src={bgImage} alt="" />
+        <BannerBackgroundMedia className="hbg" {...media} />
         <div className="hscrim" ></div>
         <div className="hinner">
           {hasLeft && (
@@ -263,7 +361,7 @@ export async function Banner({
   }
 
   const { leftContent, rightCard, background } = banner;
-  const bgUrl = getMediaUrl(background?.imageUrl, banner.fullImageUrl);
+  const media = resolveBannerMedia(banner, fallbackBgImage, fallbackBgVideo);
   const isHome = slug === "home";
   const renderInLeft = childrenPosition === 'left' || isHome;
   const renderInBottom = !renderInLeft;
@@ -273,9 +371,7 @@ export async function Banner({
 
   return (
     <section className={`loc-hero hhero${(!hasLeft && !hasRight) ? ' only-bg' : ''}${hasLeft && !hasRight ? ' only-left' : ''}`}>
-      {bgUrl && (
-        <img className="hbg" src={bgUrl} alt="" />
-      )}
+      <BannerBackgroundMedia className="hbg" {...media} />
       <div
         className="hscrim"
         style={{

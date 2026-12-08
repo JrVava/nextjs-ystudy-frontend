@@ -14,6 +14,9 @@ export interface BannerData {
   internalName: string;
   background?: {
     imageUrl?: string | null;
+    videoUrl?: string | null;
+    fullVideoUrl?: string | null;
+    mediaType?: "image" | "video" | string;
     bgColor?: string;
   };
   leftContent: {
@@ -35,6 +38,7 @@ export interface BannerData {
   };
   isActive: boolean;
   fullImageUrl?: string;
+  fullVideoUrl?: string;
 }
 
 export async function getBannerBySlug(slug: string): Promise<BannerData | null> {

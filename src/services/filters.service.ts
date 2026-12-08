@@ -1,5 +1,16 @@
 import api from "@/lib/api";
 import { decrypt, encrypt } from "@/lib/crypto";
+import { BackendCourse } from "@/types/course";
+
+export interface RouteCourseTab {
+  _id: string;
+  title: string;
+}
+
+export interface RouteCoursesResponse {
+  routes: RouteCourseTab[];
+  courses: BackendCourse[];
+}
 
 export interface FilterItem {
   _id: string;
@@ -97,4 +108,27 @@ export async function filterStudyItems(payload: StudyFilterPayload): Promise<Fil
     console.error("[filters.service] Failed to filter study items:", error);
     return [];
   }
+}
+
+export async function getRouteCourses(routeId?: string): Promise<RouteCoursesResponse> {
+  try {
+    const payload = routeId && routeId !== "all" ? { routeId } : {};
+    const res = await api.post("/frontend/study-filter/route-courses", {
+      data: encrypt(payload),
+    });
+    const json = res?.data;
+    if (json && json.data) {
+      const decrypted = decrypt(json.data);
+      if (decrypted && decrypted.success && decrypted.data) {
+        return {
+          routes: Array.isArray(decrypted.data.routes) ? decrypted.data.routes : [],
+          courses: Array.isArray(decrypted.data.courses) ? decrypted.data.courses : [],
+        };
+      }
+    }
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.warn("[filters.service] Error fetching route courses:", message);
+  }
+  return { routes: [], courses: [] };
 }

@@ -42,7 +42,8 @@
   z-index: -3;
 }
 
-.sbjhero img.bg {
+.sbjhero img.bg,
+.sbjhero video.bg {
   position: absolute;
   inset: 0;
   width: 100%;

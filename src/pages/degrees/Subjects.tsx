@@ -107,7 +107,27 @@ export default async function Subjects() {
           </div>
         </section>
       }
-
+      {/* FINANCE INTEGRATED SECTION 1: HUBS STRIP */}
+      {data && data?.section_4 && (
+        <section className="section tight ds-finance-integrated">
+          <div className="container">
+            <div className="finance-hub-strip" style={{ textAlign: "left", minHeight: "0 !important" }}>
+              <div>
+                <h2>{data?.section_4?.title}</h2>
+                <p>{data?.section_4?.description}</p>
+              </div>
+              <div className="finance-strip-actions">
+                <Link className="btn btn-orange" href="/tools/degree-match">
+                  Find your best degree
+                </Link>
+                <Link className="btn btn-white" href="/lead/adviser-call">
+                  Book Adviser
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section >
+      )}
     </div>
   );
 }

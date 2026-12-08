@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState, useMemo, useEffect, createContext, useContext } from "react";
+import React, { Suspense, useState, useMemo, useEffect, useRef, createContext, useContext } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { CourseCard } from "@/components/degrees/CourseCard";
 import { BackendCourse } from "@/types/course";
 import { getAllCourses } from "@/services/course.service";
@@ -15,7 +16,20 @@ interface CompareSectionData {
 }
 
 // Course relations arrive either as plain strings or as populated objects
-type NamedRef = string | { title?: string; name?: string; label?: string; city?: string; duration?: string } | null | undefined;
+type NamedRef =
+  | string
+  | {
+      _id?: string;
+      id?: string;
+      slug?: string;
+      title?: string;
+      name?: string;
+      label?: string;
+      city?: string;
+      duration?: string;
+    }
+  | null
+  | undefined;
 
 const refName = (ref: NamedRef, keys: Array<"title" | "name" | "label" | "city" | "duration">): string => {
   if (typeof ref === "string") return ref;
@@ -28,6 +42,100 @@ const refName = (ref: NamedRef, keys: Array<"title" | "name" | "label" | "city" 
 
 const toRefList = (...values: unknown[]): NamedRef[] =>
   values.flatMap((v) => (Array.isArray(v) ? v : v ? [v] : [])) as NamedRef[];
+
+const findFilterItem = (collection: FilterItem[], val: string): FilterItem | undefined => {
+  const trimmed = val.trim();
+  if (!trimmed) return undefined;
+  const lower = trimmed.toLowerCase();
+  return collection.find(
+    (item) =>
+      item.title === trimmed ||
+      item.title?.toLowerCase() === lower ||
+      item.slug?.toLowerCase() === lower ||
+      item._id === trimmed
+  );
+};
+
+const resolveFilterTitle = (collection: FilterItem[], rawValue: string | null, fallback: string): string => {
+  if (!rawValue || !rawValue.trim()) return fallback;
+  return findFilterItem(collection, rawValue)?.title || rawValue.trim();
+};
+
+const refMatchesSelection = (
+  refs: NamedRef[],
+  selectedValue: string,
+  collection: FilterItem[],
+  keys: Array<"title" | "name" | "label" | "city" | "duration">
+): boolean => {
+  const selLower = selectedValue.toLowerCase();
+  const selectedItem = findFilterItem(collection, selectedValue);
+  const selectedId = selectedItem?._id;
+  const selectedSlug = selectedItem?.slug?.toLowerCase();
+
+  return refs.some((r) => {
+    if (!r) return false;
+    if (typeof r === "object") {
+      if (selectedId && (r._id === selectedId || r.id === selectedId)) return true;
+      if (selectedSlug && r.slug?.toLowerCase() === selectedSlug) return true;
+    }
+    const name = refName(r, keys).toLowerCase();
+    if (!name) return false;
+    return name.includes(selLower) || (selectedSlug ? name.includes(selectedSlug) : false);
+  });
+};
+
+function CatalogUrlSync({
+  subjects,
+  qualifications,
+  modes,
+  locations,
+  durations,
+  fundings,
+  onSync,
+}: {
+  subjects: FilterItem[];
+  qualifications: FilterItem[];
+  modes: FilterItem[];
+  locations: FilterItem[];
+  durations: FilterItem[];
+  fundings: FilterItem[];
+  onSync: (filters: {
+    searchQuery: string;
+    subject: string;
+    qualification: string;
+    mode: string;
+    location: string;
+    duration: string;
+    funding: string;
+  }) => void;
+}) {
+  const searchParams = useSearchParams();
+  const paramsKey = searchParams?.toString() || "";
+  const lastSyncedKeyRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!searchParams) return;
+    if (lastSyncedKeyRef.current === null && !paramsKey) {
+      lastSyncedKeyRef.current = paramsKey;
+      return;
+    }
+    if (lastSyncedKeyRef.current === paramsKey) return;
+    lastSyncedKeyRef.current = paramsKey;
+
+    const search = searchParams.get("search") || searchParams.get("q") || "";
+    onSync({
+      searchQuery: search,
+      subject: resolveFilterTitle(subjects, searchParams.get("subject"), "Any subject"),
+      qualification: resolveFilterTitle(qualifications, searchParams.get("qualification"), "Any qualification"),
+      mode: resolveFilterTitle(modes, searchParams.get("mode"), "Any mode"),
+      location: resolveFilterTitle(locations, searchParams.get("location"), "Any location"),
+      duration: resolveFilterTitle(durations, searchParams.get("duration"), "Any duration"),
+      funding: resolveFilterTitle(fundings, searchParams.get("funding"), "Any funding"),
+    });
+  }, [paramsKey, searchParams, subjects, qualifications, modes, locations, durations, fundings, onSync]);
+
+  return null;
+}
 
 interface DegreeCatalogContextType {
   viewMode: "grid" | "list";
@@ -100,13 +208,34 @@ export function DegreeCatalogProvider({
     setApiCourses(initialCourses);
   }
 
+  const syncFromUrl = useMemo(
+    () =>
+      (filters: {
+        searchQuery: string;
+        subject: string;
+        qualification: string;
+        mode: string;
+        location: string;
+        duration: string;
+        funding: string;
+      }) => {
+        setSearchQuery(filters.searchQuery);
+        setSelectedSubject(filters.subject);
+        setSelectedQualification(filters.qualification);
+        setSelectedMode(filters.mode);
+        setSelectedLocation(filters.location);
+        setSelectedDuration(filters.duration);
+        setSelectedFunding(filters.funding);
+      },
+    []
+  );
+
   useEffect(() => {
     let isSubscribed = true;
     const fetchFilteredCourses = async () => {
       try {
-        setApiCourses([]);
         const resolveId = (collection: FilterItem[], val: string, anyText: string) =>
-          val === anyText ? undefined : collection.find(item => item.title === val)?._id || val;
+          val === anyText ? undefined : findFilterItem(collection, val)?._id || val;
 
         const results = await getAllCourses({
           subject: resolveId(subjects, selectedSubject, "Any subject"),
@@ -146,21 +275,6 @@ export function DegreeCatalogProvider({
     locations
   ]);
 
-  React.useEffect(() => {
-    if (typeof window !== "undefined") {
-      // The page is pre-rendered, so URL filters can only be read after hydration.
-      // This runs once on mount; reading them during render would cause a hydration mismatch.
-      const params = new URLSearchParams(window.location.search);
-      const search = params.get("search") || params.get("q");
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      if (search) setSearchQuery(search);
-      const subject = params.get("subject");
-      if (subject) setSelectedSubject(subject);
-      const location = params.get("location");
-      if (location) setSelectedLocation(location);
-    }
-  }, []);
-
   const filteredCourses = useMemo(() => {
     const getMatchScore = (course: BackendCourse, query?: string) => {
       if (course.matchScore) return course.matchScore;
@@ -194,13 +308,7 @@ export function DegreeCatalogProvider({
         // 2. Subject Filter
         if (selectedSubject !== "Any subject") {
           const subjList = toRefList(course.subject, course.subjects);
-
-          const hasSubjMatch = subjList.some((s) => {
-            const name = refName(s, ["title", "name"]);
-            return name.toLowerCase().includes(selectedSubject.toLowerCase());
-          });
-
-          if (!hasSubjMatch) {
+          if (!refMatchesSelection(subjList, selectedSubject, subjects, ["title", "name"])) {
             return false;
           }
         }
@@ -208,37 +316,23 @@ export function DegreeCatalogProvider({
         // 3. Qualification Filter
         if (selectedQualification !== "Any qualification") {
           const qualList = toRefList(course.qualification, course.qualifications);
-
-          const hasQualMatch = qualList.some((q) => {
-            const name = refName(q, ["title", "name"]);
-            return name.toLowerCase().includes(selectedQualification.toLowerCase());
-          });
-
-          if (!hasQualMatch) {
+          if (!refMatchesSelection(qualList, selectedQualification, qualifications, ["title", "name"])) {
             return false;
           }
         }
 
         // 4. Location Filter
         if (selectedLocation !== "Any location") {
-          const locs = toRefList(course.locations);
-          const locMatch = locs.some((l) => {
-            const lName = refName(l, ["name", "title", "city"]);
-            return lName.toLowerCase().includes(selectedLocation.toLowerCase());
-          });
-          if (!locMatch) {
+          const locs = toRefList(course.location, course.locations);
+          if (!refMatchesSelection(locs, selectedLocation, locations, ["name", "title", "city"])) {
             return false;
           }
         }
 
         // 5. Mode Filter
         if (selectedMode !== "Any mode") {
-          const modeList = Array.isArray(course.modeType) ? toRefList(course.modeType) : [];
-          const hasModeMatch = modeList.some((m) => {
-            const name = refName(m, ["title", "name", "label"]);
-            return name.toLowerCase().includes(selectedMode.toLowerCase());
-          });
-          if (!hasModeMatch) {
+          const modeList = toRefList(course.modeType, (course as { mode?: unknown; modes?: unknown }).mode, (course as { modes?: unknown }).modes);
+          if (!refMatchesSelection(modeList, selectedMode, modes, ["title", "name", "label"])) {
             return false;
           }
         }
@@ -246,11 +340,7 @@ export function DegreeCatalogProvider({
         // 6. Duration Filter
         if (selectedDuration !== "Any duration") {
           const durList = toRefList(course.duration, course.durations);
-          const hasDurMatch = durList.some((d) => {
-            const name = refName(d, ["duration", "label", "title", "name"]);
-            return name.toLowerCase().includes(selectedDuration.toLowerCase());
-          });
-          if (!hasDurMatch) {
+          if (!refMatchesSelection(durList, selectedDuration, durations, ["duration", "label", "title", "name"])) {
             return false;
           }
         }
@@ -258,11 +348,7 @@ export function DegreeCatalogProvider({
         // 7. Funding Filter
         if (selectedFunding !== "Any funding") {
           const fundList = toRefList(course.funding, course.fundings);
-          const hasFundMatch = fundList.some((f) => {
-            const name = refName(f, ["name", "title"]);
-            return name.toLowerCase().includes(selectedFunding.toLowerCase());
-          });
-          if (!hasFundMatch) {
+          if (!refMatchesSelection(fundList, selectedFunding, fundings, ["name", "title"])) {
             return false;
           }
         }
@@ -288,6 +374,12 @@ export function DegreeCatalogProvider({
     selectedLocation,
     selectedDuration,
     selectedFunding,
+    subjects,
+    qualifications,
+    modes,
+    locations,
+    durations,
+    fundings,
     sortBy
   ]);
 
@@ -323,6 +415,17 @@ export function DegreeCatalogProvider({
         section3Data
       }}
     >
+      <Suspense fallback={null}>
+        <CatalogUrlSync
+          subjects={subjects}
+          qualifications={qualifications}
+          modes={modes}
+          locations={locations}
+          durations={durations}
+          fundings={fundings}
+          onSync={syncFromUrl}
+        />
+      </Suspense>
       {children}
     </DegreeCatalogContext.Provider>
   );

@@ -20,7 +20,7 @@ interface LocationResultsCarouselProps {
   initialTab?: string;
   activeTab?: string;
   onTabChange?: (tabId: string) => void;
-  mode?: "location" | "subject";
+  mode?: "location" | "subject" | "route";
   isLoading?: boolean;
   viewAllHref?: string;
 }
@@ -42,6 +42,8 @@ export function LocationResultsCarousel({
   const [locationCourses, setLocationCourses] = useState<Record<string, BackendCourse[]>>({});
 
   const isSubjectMode = mode === "subject";
+  const isRouteMode = mode === "route";
+  const isExternalMode = isSubjectMode || isRouteMode;
 
   const activeCity =
     cities.find(
@@ -52,7 +54,7 @@ export function LocationResultsCarousel({
         c.name.toLowerCase() === activeTab.toLowerCase()
     ) ||
     cities[0] ||
-    (isSubjectMode ? undefined : { id: "london", name: "London" });
+    (isExternalMode ? undefined : { id: "london", name: "London" });
 
   const handleTabClick = (tabId: string) => {
     setInternalActiveTab(tabId);
@@ -71,7 +73,7 @@ export function LocationResultsCarousel({
   const activeCityName = activeCity?.name || "";
 
   useEffect(() => {
-    if (isSubjectMode || !activeCacheKey) return;
+    if (isExternalMode || !activeCacheKey) return;
 
     // If courses are already cached for this location, skip network call
     if (locationCourses[activeCacheKey] !== undefined) return;
@@ -100,20 +102,23 @@ export function LocationResultsCarousel({
     return () => {
       isMounted = false;
     };
-  }, [isSubjectMode, activeCacheKey, activeLocationFetchId, activeCityName, locationCourses]);
+  }, [isExternalMode, activeCacheKey, activeLocationFetchId, activeCityName, locationCourses]);
 
   if (!activeCity) {
+    const loadingText = isRouteMode ? "Loading study routes and courses..." : "Loading subjects and courses...";
+    const emptyText = isRouteMode ? "No study routes available currently." : "No subjects available currently.";
+
     return (
       <div className="location-results" data-location-tabs>
         <p style={{ padding: "24px", color: "#46566f", gridColumn: "1 / -1" }}>
-          {isLoading ? "Loading subjects and courses..." : "No subjects available currently."}
+          {isLoading ? loadingText : emptyText}
         </p>
       </div>
     );
   }
 
   const cacheKey = activeCacheKey;
-  const currentCourses = isSubjectMode
+  const currentCourses = isExternalMode
     ? (coursesData[activeCity.id] ??
       (activeCity._id ? coursesData[activeCity._id] : undefined) ??
       coursesData[activeCity.name.toLowerCase()] ??
@@ -123,13 +128,15 @@ export function LocationResultsCarousel({
       coursesData[activeCity.name.toLowerCase()] ??
       []);
 
-  const effectiveLoading = isLoading || (!isSubjectMode && locationCourses[cacheKey] === undefined);
+  const effectiveLoading = isLoading || (!isExternalMode && locationCourses[cacheKey] === undefined);
 
   const resolvedViewAllHref =
     viewAllHref ||
-    (isSubjectMode
-      ? `/degrees?subject=${encodeURIComponent(activeCity.slug || activeCity.name)}`
-      : "/degrees#results");
+    (isRouteMode
+      ? `/degrees?route=${encodeURIComponent(activeCity.slug || activeCity.name)}`
+      : isSubjectMode
+        ? `/degrees?subject=${encodeURIComponent(activeCity.slug || activeCity.name)}`
+        : "/degrees#results");
 
   const handleScroll = (direction: "prev" | "next") => {
     if (!carouselRef.current) return;
@@ -140,9 +147,19 @@ export function LocationResultsCarousel({
     });
   };
 
+  const tabListLabel = isRouteMode
+    ? "Choose study route"
+    : isSubjectMode
+      ? "Choose subject"
+      : "Choose location";
+
+  const defaultCarouselDescription = isExternalMode
+    ? `Popular ${activeCity.name} routes for mature students balancing work, family and study.`
+    : `Popular routes for mature students who can travel into ${activeCity.name} for flexible or blended study.`;
+
   return (
     <div className="location-results" data-location-tabs>
-      <div className="location-tabs" role="tablist" aria-label={isSubjectMode ? "Choose subject" : "Choose location"}>
+      <div className="location-tabs" role="tablist" aria-label={tabListLabel}>
         {cities.map((city) => {
           const isActive =
             activeTab === city.id ||
@@ -168,10 +185,7 @@ export function LocationResultsCarousel({
           <div>
             <h3 style={{ textTransform: "capitalize" }}>{activeCity.name} courses</h3>
             <p>
-              {activeCity.carouselDescription ||
-                (isSubjectMode
-                  ? `Popular ${activeCity.name} routes for mature students balancing work, family and study.`
-                  : `Popular routes for mature students who can travel into ${activeCity.name} for flexible or blended study.`)}
+              {activeCity.carouselDescription || defaultCarouselDescription}
             </p>
           </div>
           <div className="carousel-controls">
@@ -208,7 +222,7 @@ export function LocationResultsCarousel({
                 <CourseCard
                   key={course._id || course.slug || idx}
                   course={
-                    isSubjectMode
+                    isExternalMode
                       ? course
                       : {
                         ...course,
@@ -217,7 +231,7 @@ export function LocationResultsCarousel({
                   }
                   variant="mini"
                   showPills={false}
-                  infoMode={isSubjectMode ? "entryRequirement" : "default"}
+                  infoMode={isExternalMode ? "entryRequirement" : "default"}
                 />
               ))
             ) : (

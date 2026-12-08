@@ -3,9 +3,10 @@ import { getCMSPageContent } from "@/services/cms.service";
 import { Banner } from "@/components/ui/Banner";
 import EligibilityWidget from "@/components/widgets/EligibilityWidget";
 import { getAllCourses } from "@/services/course.service";
-import { getSubjects } from "@/services/filters.service";
+import { getSubjects, getQualifications, getModes, getLocations, getDurations, getFundings } from "@/services/filters.service";
 import { getFAQBySlug } from "@/services/faq.service";
 import HomeJourneyWidget from "@/components/widgets/HomeJourneyWidget";
+import HomeSearchForm from "@/components/widgets/HomeSearchForm";
 import { TrustBar, PhotoOverlayBand, ComparisonTable, FinalCta } from "@/components/sections";
 import { CourseCard } from "@/components/degrees/CourseCard";
 
@@ -22,10 +23,15 @@ import { getStudentStoriesList } from "@/services/student-story.service";
 import { getToolsList, getGuidesList } from "@/services";
 
 export default async function Home() {
-  const [data, allCourses, subjects, faqs, dbStories, toolsList, guidesList] = await Promise.all([
+  const [data, allCourses, subjects, qualifications, modes, locations, durations, fundings, faqs, dbStories, toolsList, guidesList] = await Promise.all([
     getCMSPageContent("home"),
     getAllCourses(3),
-    getSubjects(6),
+    getSubjects(),
+    getQualifications(),
+    getModes(),
+    getLocations(),
+    getDurations(),
+    getFundings(),
     getFAQBySlug("home"),
     getStudentStoriesList().catch(() => null),
     getToolsList(),
@@ -42,18 +48,23 @@ export default async function Home() {
     <SiteLayout>
       {/* SECTION 1: HERO (DYNAMIZED WITH BANNER MODULE) */}
       <Banner slug="home">
-        <form action="/degrees" method="GET" className="hsearch">
-          <input name="search" placeholder="Search subject, course or career…" />
-          <button type="submit" className="btn black">Search →</button>
-        </form>
+        <HomeSearchForm
+          subjects={subjects}
+          qualifications={qualifications}
+          modes={modes}
+          locations={locations}
+          durations={durations}
+          fundings={fundings}
+        />
         <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "18px" }}>
           <a className="btn white lg" href="/tools/eligibility-checker">Check funding eligibility →</a>
           <a className="btn ghost lg" href="/tools">Try the free tools</a>
         </div>
-        <div className="hstats">
-          <div><b>2,400+</b><span>courses compared</span></div>
-          <div><b>£0</b><span>always free</span></div>
-          <div><b>9 tools</b><span>to plan your route</span></div>
+        <div className="ys92-hero-disclosure">
+          <strong>Independent guidance, not Student Finance.</strong>
+          YStudy is a student recruitment and education guidance service operated by Dinnovi LTD. We are not Student Finance England (SFE), the Student Loans Company (SLC), or a lender. Funding figures and calculator results are illustrative estimates, not guaranteed awards. SFE assesses eligibility and confirms your entitlement.{" "}
+          <a href="https://www.gov.uk/student-finance" style={{ color: "#fff", textDecoration: "underline" }}>
+            Check official GOV.UK guidance</a>.
         </div>
       </Banner>
 
@@ -176,7 +187,7 @@ export default async function Home() {
             </div>
             <div className="g3 ys-carousel-mobile">
               {(() => {
-                const displaySubjects = ((subjects || []) as any[]).map((sub) => {
+                const displaySubjects = ((subjects || []) as any[]).slice(0, 6).map((sub) => {
                   const title = sub.title || sub.name || "";
                   let count = 0;
                   allCourses.forEach((c) => {

@@ -1838,6 +1838,7 @@ body.ys262-type :is(.ys130-finder, .ys130-finder *) {
 }
 
 @media (max-width: 760px) {
+
   .ys47-locations .ys47-section,
   .ys47-locations .ys47-blue {
     padding: 40px 0 !important;

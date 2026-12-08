@@ -471,9 +471,9 @@ export function FinanceHubStrip({
       <div className="container">
         <div className="finance-hub-strip" style={{ textAlign: "left" }}>
           <div>
-            <span className="kicker">{badge || "Student Finance"}</span>
-            <h2>{title || "Check funding before you choose a course."}</h2>
-            <p>{description || "Check Maintenance Loan, Tuition Fee Loan, grants, study mode risk and repayment basics before applying."}</p>
+            {badge && <span className="kicker">{badge}</span>}
+            {title && <h2>{title}</h2>}
+            {description && <p>{description}</p>}
           </div>
           <div className="finance-strip-actions">
             <Link className="btn btn-orange" href="/tools/student-finance-calculator">
@@ -485,7 +485,7 @@ export function FinanceHubStrip({
           </div>
         </div>
       </div>
-    </section>
+    </section >
   );
 }
 
