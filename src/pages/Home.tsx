@@ -745,11 +745,13 @@ export default async function Home() {
       {data?.section_18 && data?.section_18?.status !== false && (
         <section className="sec soft">
           <div className="wrap">
+            <div style={{ marginBottom: "28px" }}>
+              <span className="eyebrow o" style={{ marginBottom: "16px" }}>{data?.section_18?.badge || "Refer a friend"}</span>
+              <h2 className="h2" style={{ marginBottom: "14px" }}>{data?.section_18?.title || "Know someone who'd thrive at university?"}</h2>
+              <p className="lead" style={{ margin: 0 }}>{data?.section_18?.description || "Pass on their details, with permission. We'll guide them for free — and send you a £50 reward when they enrol."}</p>
+            </div>
             <div className="g2" style={{ alignItems: "center", gap: "clamp(28px,3.5vw,56px)" }}>
               <div>
-                <span className="eyebrow o" style={{ marginBottom: "16px" }}>{data?.section_18?.badge || "Refer a friend"}</span>
-                <h2 className="h1" style={{ marginBottom: "14px" }}>{data?.section_18?.title || "Know someone who'd thrive at university?"}</h2>
-                <p className="lead" style={{ marginBottom: "24px" }}>{data?.section_18?.description || "Pass on their details, with permission. We'll guide them for free — and send you a £50 reward when they enrol."}</p>
                 <ReferAFriendHomeWidget />
               </div>
               <div className="refer-grid">
