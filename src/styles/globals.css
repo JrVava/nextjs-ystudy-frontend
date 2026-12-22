@@ -4731,3 +4731,114 @@ body.ys234-site :is(input, select, textarea) {
   font-weight: 800;
   color: #fff;
 }
+
+/* section_18 home refer-a-friend form */
+.ys-refer-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-lg);
+}
+
+.ys-refer-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+}
+
+.ys-refer-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ys-refer-field label {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.ys-refer-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.ys-refer-field input::placeholder {
+  color: #8c9bb0;
+  font-weight: 500;
+}
+
+.ys-refer-field input:focus {
+  border-color: var(--b);
+  box-shadow: 0 0 0 3px rgba(10, 82, 214, .12);
+}
+
+.ys-refer-permission {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.ys-refer-permission input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--o);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.ys-refer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.ys-refer-secondary-btn {
+  box-shadow: 0 4px 14px rgba(10, 22, 48, .08);
+}
+
+.ys-refer-footnote {
+  margin: 14px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #5e6e85;
+}
+
+.ys-refer-error {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #d93838;
+}
+
+.ys-refer-success {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #137333;
+}
+
+@media (max-width: 560px) {
+  .ys-refer-form-grid {
+    grid-template-columns: 1fr;
+  }
+}

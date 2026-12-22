@@ -20,14 +20,30 @@ export interface PartnerFormPayload {
   audienceEnquiry?: string;
 }
 
+export interface HomeReferAFriendPayload {
+  yourName: string;
+  yourEmail: string;
+  friendName: string;
+  friendPhone: string;
+  is_agree: boolean;
+}
+
 export type BecomeAnAdviserPayload = PartnerFormPayload;
 
-export async function submitPartnerForm(
-  payload: PartnerFormPayload
-): Promise<{ success: boolean; message?: string; id?: string } | null> {
+export interface FormSubmitResponse {
+  success: boolean;
+  message?: string;
+  id?: string;
+}
+
+async function postEncryptedPartnerPayload(
+  endpoint: string,
+  payload: PartnerFormPayload | HomeReferAFriendPayload,
+  label: string
+): Promise<FormSubmitResponse | null> {
   try {
     const encryptedBody = encrypt(payload);
-    const res = await api.post("/frontend/partner-form", { data: encryptedBody });
+    const res = await api.post(endpoint, { data: encryptedBody });
 
     const json = res.data;
     if (!json || !json.data) {
@@ -35,15 +51,24 @@ export async function submitPartnerForm(
     }
 
     const decrypted = decrypt(json.data);
-    if (decrypted && decrypted.success) {
-      return decrypted;
-    }
-
     return decrypted || null;
-  } catch (error: any) {
-    console.error(`[partner.service] Error submitting partner form:`, error.message || error);
+  } catch (error: unknown) {
+    const msg = error instanceof Error ? error.message : String(error);
+    console.error(`[partner.service] Error submitting ${label}:`, msg);
     throw error;
   }
+}
+
+export async function submitPartnerForm(
+  payload: PartnerFormPayload
+): Promise<FormSubmitResponse | null> {
+  return postEncryptedPartnerPayload("/frontend/partner-form", payload, "partner form");
+}
+
+export async function submitHomeReferAFriend(
+  payload: HomeReferAFriendPayload
+): Promise<FormSubmitResponse | null> {
+  return postEncryptedPartnerPayload("/frontend/home-refer-a-friend/add", payload, "home refer-a-friend form");
 }
 
 // Backwards compatibility alias

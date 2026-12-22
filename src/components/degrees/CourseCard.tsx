@@ -186,6 +186,11 @@ export function CourseCard({ course, variant = "grid", showPills = true, infoMod
   const salary = formatSalaryRange(course.salaryRange || course.salary);
   const description = typeof course.shortDescription === "string" ? course.shortDescription : (typeof course.description === "string" ? course.description : "Flexible higher education degree route for mature students.");
   const detailLink = `/degrees/course/${slug}`;
+  const applyTarget =
+    (typeof course.slug === "string" && course.slug.trim()) ||
+    (typeof course.title === "string" && course.title.trim()) ||
+    "";
+  const applyLink = applyTarget ? `/apply?course=${encodeURIComponent(applyTarget)}` : "/apply";
 
   if (variant === "list") {
     return (
@@ -225,7 +230,7 @@ export function CourseCard({ course, variant = "grid", showPills = true, infoMod
             <Link className="btn btn-blue" href={detailLink} style={{ textAlign: "center", width: "100%" }}>
               View course
             </Link>
-            <Link className="btn btn-orange" href="/apply" style={{ textAlign: "center", width: "100%" }}>
+            <Link className="btn btn-orange" href={applyLink} style={{ textAlign: "center", width: "100%" }}>
               Apply
             </Link>
           </div>
@@ -269,7 +274,7 @@ export function CourseCard({ course, variant = "grid", showPills = true, infoMod
             <Link className="loc-btn blue" href={detailLink}>
               View course
             </Link>
-            <Link className="loc-btn orange" href="/apply">
+            <Link className="loc-btn orange" href={applyLink}>
               Apply
             </Link>
           </div>
@@ -307,7 +312,7 @@ export function CourseCard({ course, variant = "grid", showPills = true, infoMod
           <Link className="btn btn-blue" href={detailLink}>
             View course
           </Link>
-          <Link className="btn btn-orange" href="/apply">
+          <Link className="btn btn-orange" href={applyLink}>
             Apply
           </Link>
         </div>

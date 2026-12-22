@@ -14,7 +14,6 @@ export default async function FoundationYear() {
     getCMSPageContent("foundation-year"),
     getStudentStoriesList().catch(() => null)
   ]);
-
   return (
     <div className="qualification-page foundation-year-page">
       <section className="qhero">
@@ -296,12 +295,12 @@ export default async function FoundationYear() {
               {(() => {
                 const stories = (dbStories && dbStories.length > 0)
                   ? dbStories.map((s: any) => ({
-                      tag: s.badge || "Success Story",
-                      image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=700&q=80",
-                      quote: s.description,
-                      author: s.name,
-                      courseInfo: s.year && s.subject ? `${s.year} · ${s.subject}` : (s.year || s.subject || "")
-                    }))
+                    tag: s.badge || "Success Story",
+                    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=700&q=80",
+                    quote: s.description,
+                    author: s.name,
+                    courseInfo: s.year && s.subject ? `${s.year} · ${s.subject}` : (s.year || s.subject || "")
+                  }))
                   : data?.section_10?.stories;
 
                 if (!stories) return null;

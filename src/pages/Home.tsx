@@ -7,6 +7,7 @@ import { getSubjects, getQualifications, getModes, getLocations, getDurations, g
 import { getFAQBySlug } from "@/services/faq.service";
 import HomeJourneyWidget from "@/components/widgets/HomeJourneyWidget";
 import HomeSearchForm from "@/components/widgets/HomeSearchForm";
+import ReferAFriendHomeWidget from "@/components/widgets/ReferAFriendHomeWidget";
 import { TrustBar, PhotoOverlayBand, ComparisonTable, FinalCta } from "@/components/sections";
 import { CourseCard } from "@/components/degrees/CourseCard";
 
@@ -748,11 +749,8 @@ export default async function Home() {
               <div>
                 <span className="eyebrow o" style={{ marginBottom: "16px" }}>{data?.section_18?.badge || "Refer a friend"}</span>
                 <h2 className="h1" style={{ marginBottom: "14px" }}>{data?.section_18?.title || "Know someone who'd thrive at university?"}</h2>
-                <p className="lead" style={{ marginBottom: "24px" }}>{data?.section_18?.description || "Pass on their details, with permission. We'll guide them for free, and we'll thank you when they enrol."}</p>
-                <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-                  <a className="btn blue lg" href="/partners/refer-a-friend">Read more &amp; refer someone →</a>
-                  <a className="btn outline lg" href="/lead/adviser-call">Check adviser details →</a>
-                </div>
+                <p className="lead" style={{ marginBottom: "24px" }}>{data?.section_18?.description || "Pass on their details, with permission. We'll guide them for free — and send you a £50 reward when they enrol."}</p>
+                <ReferAFriendHomeWidget />
               </div>
               <div className="refer-grid">
                 {data?.section_18?.card ? (
